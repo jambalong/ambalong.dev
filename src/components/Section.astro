@@ -1,0 +1,30 @@
+---
+import { SECTIONS } from '../config/sections';
+
+interface Props {
+  id: string;
+  surface?: boolean;
+}
+const { id, surface = false } = Astro.props;
+
+const index = SECTIONS.findIndex((s) => s.id === id);
+if (index === -1) throw new Error(`Section "${id}" is not listed in src/config/sections.ts`);
+const number = String(index + 1).padStart(2, '0');
+---
+
+<section
+  id={id}
+  class:list={['dt-section', surface ? 'dt-surface' : 'dt-bg']}
+  aria-labelledby={`${id}-title`}
+>
+  <div class="w-full max-w-4xl mx-auto px-6">
+    <div class="section-head">
+      <div>
+        <p class="dt-eyebrow mb-3">{SECTIONS[index].label}</p>
+        <h2 id={`${id}-title`} class="dt-display dt-h2"><slot name="title">{SECTIONS[index].label}</slot></h2>
+      </div>
+      <span class="section-num" aria-hidden="true">{number}</span>
+    </div>
+    <slot />
+  </div>
+</section>

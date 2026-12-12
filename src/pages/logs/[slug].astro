@@ -1,0 +1,114 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '@/components/Navigation.astro';
+import Footer from '@/components/Footer.astro';
+import { getPosts, postUrl, readTime } from '@/lib/posts';
+
+export async function getStaticPaths() {
+  const entries = await getPosts();
+  return entries.map(entry => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const canonicalURL = new URL(postUrl(entry), Astro.site).toString();
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": entry.data.title,
+  "description": entry.data.description,
+  "url": canonicalURL,
+  "datePublished": entry.data.date.toISOString(),
+  "author": {
+    "@type": "Person",
+    "name": "John Alvin Ambalong",
+    "url": "https://ambalong.dev"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "John Alvin Ambalong",
+    "url": "https://ambalong.dev"
+  },
+  "image": entry.data.thumbnail
+    ? new URL(entry.data.thumbnail, Astro.site).toString()
+    : new URL('/og-image.png', Astro.site).toString(),
+};
+---
+
+<Layout
+  title={`${entry.data.seoTitle ?? entry.data.title} | John Alvin Ambalong`}
+  description={entry.data.description}
+  ogImage={entry.data.thumbnail ?? '/og-image.png'}
+  canonicalURL={canonicalURL}
+  ogType="article"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} slot="head" />
+
+  <Navigation />
+
+  <main id="main-content" class="dt-bg pt-14 pb-24 px-6">
+    <article class="blog-article">
+      <header>
+        <h1>{entry.data.title}</h1>
+        <div class="metadata">
+          <time datetime={entry.data.date.toISOString()}>
+            {new Date(entry.data.date).toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              timeZone: 'UTC'
+            })}
+          </time>
+          <span>{readTime(entry)}</span>
+        </div>
+      </header>
+
+      <Content />
+    </article>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  // Wrap every pre in .code-block-wrapper, inject language label + copy button
+  document.querySelectorAll('.blog-article pre').forEach((pre) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block-wrapper';
+    pre.parentNode!.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    // Language label from Shiki's data-language attribute on the pre element
+    const code = pre.querySelector('code');
+    const lang = pre.getAttribute('data-language');
+    if (lang && lang !== 'text' && lang !== 'plaintext') {
+      const label = document.createElement('span');
+      label.className = 'code-lang';
+      label.textContent = lang;
+      wrapper.insertBefore(label, pre);
+      (pre as HTMLElement).style.marginTop = '20px';
+    }
+
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.setAttribute('aria-label', 'Copy code');
+    btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="9" y="9" width="13" height="13"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>copy`;
+    wrapper.appendChild(btn);
+
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(code?.innerText ?? '');
+      btn.classList.add('copied');
+      btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><polyline points="20 6 9 17 4 12"/></svg>copied`;
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="9" y="9" width="13" height="13"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>copy`;
+      }, 2000);
+    });
+  });
+</script>

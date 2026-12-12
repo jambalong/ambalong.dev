@@ -1,0 +1,37 @@
+---
+import { formatDate, postUrl, readTime, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  compact?: boolean;
+}
+const { posts, compact = false } = Astro.props;
+// Compact lists sit under their own h3, so their titles are one level down.
+const Title = compact ? 'h4' : 'h3';
+---
+
+<ul class="post-list">
+  {
+    posts.map((post) => (
+      <li class="post-row">
+        <time class="dt-mono post-date" datetime={post.data.date.toISOString()}>
+          {formatDate(post.data.date)}
+        </time>
+        <div>
+          <Title class="post-title">
+            <a href={postUrl(post)}>{post.data.title}</a>
+          </Title>
+          {!compact && (
+            <>
+              <p class="dt-body mt-2">{post.data.description}</p>
+              <p class="dt-mono mt-3">
+                {readTime(post)}
+                {post.data.tags.length > 0 && <> · <span class="post-tags">{post.data.tags.join(' · ')}</span></>}
+              </p>
+            </>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>

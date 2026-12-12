@@ -1,0 +1,40 @@
+---
+import Section from './Section.astro';
+import { SITE } from '../config/site';
+---
+
+<Section id="about">
+  <Fragment slot="title">You found <em>me.</em></Fragment>
+
+  <div class="about-body">
+    <div class="flex flex-col gap-5">
+      <p class="dt-body">
+        I build web and mobile apps. Right now I'm building <a href="https://lunr.fast">LunrFast</a>, a fasting app for iOS and Android that keeps your health data on your phone. The biggest thing I've finished is <a href="/projects/pangu-terminal/">Pangu Terminal</a>, a Rails app that works out what you still need to farm in Wuthering Waves.
+      </p>
+      <p class="dt-body">
+        I also contribute to <a href="https://gitlab.com/aetherphone/ffxiv-aetherphone">Aetherphone</a>, an open source plugin that puts a phone inside Final Fantasy XIV. Most of my recent work is on its Collections app.
+      </p>
+      <p class="dt-body">What I work with:</p>
+      <ul class="page-list dt-body">
+        <li>Ruby on Rails</li>
+        <li>Hotwire</li>
+        <li>C#</li>
+        <li>PowerShell</li>
+      </ul>
+      <p class="dt-body">
+        Off the keyboard I play roguelikes and fuss over mics and headphones. I cook dinner, and I train at the gym with some calisthenics.
+      </p>
+    </div>
+
+    <h3 class="dt-display page-h3">Contact</h3>
+    <ul class="page-list dt-body">
+      <li>Email is the best way to reach me: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</li>
+    </ul>
+
+    <h3 class="dt-display page-h3">Elsewhere</h3>
+    <ul class="page-list dt-body">
+      <li>Code and work: <a href={SITE.github}>GitHub</a>, <a href={SITE.linkedin}>LinkedIn</a>.</li>
+      <li>Posts and video: <a href={SITE.x}>X</a>, <a href={SITE.youtube}>YouTube</a>.</li>
+    </ul>
+  </div>
+</Section>

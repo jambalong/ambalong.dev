@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import profile from '../assets/profile.jpg';
+import { SITE } from '../config/site';
+
+const links = [
+  { href: SITE.github, label: 'GitHub', icon: 'github', external: true },
+  { href: SITE.linkedin, label: 'LinkedIn', icon: 'linkedin', external: true },
+  { href: SITE.x, label: 'X', icon: 'x', external: true },
+  { href: SITE.youtube, label: 'YouTube', icon: 'youtube', external: true },
+  { href: `mailto:${SITE.email}`, label: 'Email', icon: 'mail', external: false },
+] as const;
+---
+
+<section class="dt-bg dt-hero relative overflow-hidden">
+  <div class="hero-texture absolute inset-0 z-0" aria-hidden="true"></div>
+  <div
+    class="hero-glow-xl absolute z-0 w-[900px] h-[520px] top-1/3 right-0 translate-x-1/4 -translate-y-1/2"
+  >
+  </div>
+
+  <div class="w-full max-w-4xl mx-auto px-6 relative z-10 hero-layout">
+    <Image
+      src={profile}
+      alt="Portrait of John Alvin, smiling, wearing dark-framed glasses and a black sweater."
+      width={560}
+      class="hero-photo"
+      loading="eager"
+    />
+    <div class="stagger">
+    <p class="dt-eyebrow mb-5" style="--i: 0">ambalong.dev</p>
+
+    <h1 class="dt-display hero-h1-xl mb-10" style="--i: 1">John Alvin <em>Ambalong</em></h1>
+
+    <div style="--i: 2">
+      <p class="dt-display hero-tagline mb-5">I build software and keep notes on it.</p>
+      <p class="dt-body mb-10 max-w-md">
+        Developer and gamer in Washington state. When I need a tool, I build it.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <a href={`mailto:${SITE.email}`} class="dt-btn-primary">Contact</a>
+
+        <div class="flex items-center gap-1">
+          {
+            links.map((l) => (
+              <a
+                href={l.href}
+                target={l.external ? '_blank' : undefined}
+                rel={l.external ? 'noopener noreferrer' : undefined}
+                aria-label={l.label}
+                class="dt-icon-link"
+              >
+                <Icon name={l.icon} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>

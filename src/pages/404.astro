@@ -1,0 +1,38 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Navigation from '@/components/Navigation.astro';
+import Footer from '@/components/Footer.astro';
+
+const pathname = Astro.url.pathname;
+---
+
+<Layout title="404 | John Alvin Ambalong">
+  <div class="dt-bg min-h-screen flex flex-col">
+    <Navigation />
+
+    <main id="main-content" class="flex-1 flex items-center justify-center px-6">
+      <div class="w-full max-w-4xl mx-auto">
+
+        <p class="dt-eyebrow mb-4">404</p>
+
+        <h1 class="dt-display mb-6" style="font-size: clamp(32px, 5vw, 56px)">
+          Page <em>not found</em>
+        </h1>
+
+        <div class="dt-rule mb-8" style="max-width: 320px" />
+
+        <p class="dt-body mb-3">
+          The path you're looking for doesn't exist or has been moved.
+        </p>
+        <p class="dt-mono mb-10">
+          {pathname}
+        </p>
+
+        <a href="/" class="dt-btn-primary">Return Home</a>
+
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>

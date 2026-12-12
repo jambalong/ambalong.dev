@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '@/components/Navigation.astro';
+import Hero from '@/components/Hero.astro';
+import AboutSection from '@/components/AboutSection.astro';
+import SoftwareSection from '@/components/SoftwareSection.astro';
+import LogsSection from '@/components/LogsSection.astro';
+import Footer from '@/components/Footer.astro';
+---
+
+<Layout>
+  <Navigation />
+
+  <main id="main-content">
+    <Hero />
+    <AboutSection />
+    <SoftwareSection />
+    <LogsSection />
+  </main>
+
+  <Footer />
+</Layout>

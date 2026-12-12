@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { SECTIONS } from '../config/sections';
+import { SITE } from '../config/site';
+
+const { pathname } = Astro.url;
+---
+
+<header class="site-header">
+  <nav class="site-nav w-full max-w-4xl mx-auto px-6" aria-label="Main">
+    <a href="/" class="nav-logo">Ambalong</a>
+
+    <ul id="nav-links" class="nav-links">
+      {
+        SECTIONS.map((s) => (
+          <li>
+            <a
+              href={`/#${s.id}`}
+              class="dt-mono nav-link"
+              aria-current={s.path && pathname.startsWith(s.path) ? 'true' : undefined}
+            >
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a href={`mailto:${SITE.email}`} class="dt-btn-primary nav-contact">Contact</a>
+
+    <button type="button" class="nav-menu-btn dt-icon-link" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+      <span class="nav-icon-open"><Icon name="menu" /></span>
+      <span class="nav-icon-close"><Icon name="close" /></span>
+    </button>
+  </nav>
+</header>
+
+<script>
+  // The menu button only shows at phone widths.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const button = header?.querySelector<HTMLButtonElement>('.nav-menu-btn');
+
+  const setOpen = (open: boolean) => {
+    header?.classList.toggle('is-open', open);
+    button?.setAttribute('aria-expanded', String(open));
+  };
+
+  button?.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  header?.querySelectorAll('.nav-link').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || button?.getAttribute('aria-expanded') !== 'true') return;
+    setOpen(false);
+    button.focus();
+  });
+</script>

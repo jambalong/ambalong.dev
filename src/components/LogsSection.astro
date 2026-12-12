@@ -1,0 +1,22 @@
+---
+import Section from './Section.astro';
+import PostList from './PostList.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const current = posts.filter((p) => !p.data.archived);
+const older = posts.filter((p) => p.data.archived);
+---
+
+<Section id="logs">
+  <PostList posts={current} />
+
+  {
+    older.length > 0 && (
+      <>
+        <h3 class="dt-display dt-h2 mt-16 mb-6">Older</h3>
+        <PostList posts={older} compact />
+      </>
+    )
+  }
+</Section>

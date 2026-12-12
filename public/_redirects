@@ -1,0 +1,4 @@
+/blog/          /#logs     301
+/blog/*         /logs/:splat  301
+/about/         /#about    301
+/rss.xml        /          301

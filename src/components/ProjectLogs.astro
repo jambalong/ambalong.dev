@@ -1,0 +1,23 @@
+---
+import { getPosts, postUrl, type Project } from '../lib/posts';
+
+interface Props {
+  project: Project;
+}
+const posts = (await getPosts()).filter((p) => p.data.project === Astro.props.project);
+---
+
+{
+  posts.length > 0 && (
+    <div class="project-logs">
+      <p class="dt-mono mb-3">Logs</p>
+      <ul>
+        {posts.map((post) => (
+          <li>
+            <a href={postUrl(post)}>{post.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
