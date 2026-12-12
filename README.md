@@ -182,7 +182,7 @@ A change is done when it is proven, not when it is written. `docs/feature-map.md
 - the copy rules hold on the built pages
 - `docs/feature-map.md` lists every page
 
-The first run on a PC with Chrome uses that Chrome. Otherwise run `npx playwright install chromium` once. CI also fails a pull request whose commits or description carry AI attribution (`scripts/check-commits.mjs`).
+Locally the tests use the Chrome installed on the PC. With no Chrome, run `npx playwright install chromium` once and set `PW_CHANNEL=chromium`. CI also fails a pull request whose commits or description carry AI attribution (`scripts/check-commits.mjs`).
 
 ## The check script
 

@@ -13,7 +13,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     // On a PC with Chrome installed, use it. CI installs Playwright's own Chromium.
-    channel: process.env.CI ? undefined : 'chrome',
+    // No Chrome? Run npx playwright install chromium and set PW_CHANNEL=chromium.
+    channel: process.env.PW_CHANNEL ?? (process.env.CI ? undefined : 'chrome'),
   },
   webServer: {
     command: `npx astro preview --port ${PORT}`,

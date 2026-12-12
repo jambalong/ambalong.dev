@@ -22,6 +22,11 @@ const localPatterns = existsSync('.forbidden.local')
   : [];
 
 test('site copy keeps to the rules', async ({ request }) => {
+  if (localPatterns.length === 0) {
+    // Without .forbidden.local (CI, a fresh clone) the employer name and store talk are not checked.
+    test.info().annotations.push({ type: 'warning', description: 'no .forbidden.local, private patterns not checked' });
+    console.warn('copy.spec: no .forbidden.local, private patterns not checked');
+  }
   const problems: string[] = [];
   for (const path of await sitemapPaths(request)) {
     // Posts are John Alvin's own writing and are not held to the brand-page rules.
@@ -40,7 +45,7 @@ test('post titles and descriptions keep to the identity rules', async ({ request
   for (const path of (await sitemapPaths(request)).filter(isPost)) {
     const html = await (await request.get(path)).text();
     const head = html.slice(0, html.indexOf('</head>'));
-    for (const [pattern, why] of [...PUBLIC_PATTERNS.slice(0, 2), ...localPatterns.slice(0, 1)]) {
+    for (const [pattern, why] of [...PUBLIC_PATTERNS.slice(0, 2), ...localPatterns]) {
       if (pattern.test(head)) problems.push(`${path}: ${why} in the page head`);
     }
   }
