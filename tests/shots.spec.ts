@@ -20,6 +20,8 @@ test('screenshot every page at desktop and phone width', async ({ page, request 
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       await loadAllImages(page);
+      // The hero fades in. Wait for it so the shot shows the finished page.
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
       await page.screenshot({ path: `${DIR}/${slug}-${size.name}.png`, fullPage: true });
     }
   }
