@@ -83,13 +83,15 @@ const jsonLd = {
     <slot name="head" />
     <noscript>
       <style>
-        /* Without JavaScript the phone menu button does nothing, so show the links. */
+        /* Without JavaScript the phone menu button does nothing, so show the links.
+           This block comes before the main stylesheet, so each selector starts with
+           html to outrank the phone-menu rules there. */
         @media (max-width: 767px) {
           html { scroll-padding-top: 0; }
-          .site-header { position: static; }
-          .site-nav { flex-wrap: wrap; }
-          .nav-links { display: flex; position: static; order: 1; width: 100%; flex-direction: row; flex-wrap: wrap; padding: 0; border: 0; }
-          .nav-menu-btn { display: none; }
+          html .site-header { position: static; }
+          html .site-nav { flex-wrap: wrap; }
+          html .nav-links { display: flex; position: static; order: 1; width: 100%; flex-direction: row; flex-wrap: wrap; padding: 0; border: 0; }
+          html .nav-menu-btn { display: none; }
         }
       </style>
     </noscript>
