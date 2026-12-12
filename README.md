@@ -54,15 +54,22 @@ Visit `http://localhost:4321` to see your local site.
 | `npm run build` | Build production site to `./dist/` |
 | `npm run preview` | Preview production build locally |
 | `npm run check` | Build, then scan `dist/` for forbidden strings and em dashes |
+| `npm test` | Run the browser tests against the built site (build first) |
+| `npm run verify` | Build, scan `dist/`, then run the browser tests. This is what CI runs |
+| `npm run shots` | Save full-page screenshots of every page to `.review/verify/` (build first) |
 | `npm run astro` | Run Astro CLI commands |
 
 ## Project Structure
 
 ```
 /
+├── .github/workflows/ci.yml      # Runs npm run verify on every pull request
+├── docs/feature-map.md           # Every page and feature, from a visitor's side
+├── tests/                        # Playwright browser tests
 ├── public/                       # Static assets (images, resume, social card)
 ├── scripts/
 │   ├── check-dist.mjs            # Forbidden-string check run by npm run check
+│   ├── check-commits.mjs         # Fails on AI attribution in commits and PR text (CI)
 │   └── og-card.html              # Source for public/og-image.png
 ├── src/
 │   ├── assets/                   # Images processed by Astro
@@ -165,13 +172,25 @@ Your content here.
 
 Read time is computed from the post body at 200 words a minute.
 
+## Verifying a change
+
+A change is done when it is proven, not when it is written. `docs/feature-map.md` lists every page and feature from a visitor's side. `npm run verify` builds the site, runs the check script and runs the Playwright tests in `tests/`:
+
+- every page in the sitemap loads, has one `h1`, a title and a description, and has no broken images or sideways scroll
+- every internal link and in-page anchor resolves, and every old address in `public/_redirects` leads somewhere real
+- the phone menu, the copy button and the home page buttons work
+- the copy rules hold on the built pages
+- `docs/feature-map.md` lists every page
+
+The first run on a PC with Chrome uses that Chrome. Otherwise run `npx playwright install chromium` once. CI also fails a pull request whose commits or description carry AI attribution (`scripts/check-commits.mjs`).
+
 ## The check script
 
 `npm run check` builds the site, then scans text files in `dist/` for strings that should not appear, and for em dashes outside post pages. Extra patterns can go in a `.forbidden.local` file, one per line. That file is ignored by git.
 
 ## Deployment
 
-The site deploys on Netlify with the build command `npm run build` and publish directory `dist`. Every push to `main` triggers a deploy. Netlify runs the plain build and not `npm run check`, so run the check locally before pushing.
+The site deploys on Netlify with the build command `npm run build` and publish directory `dist`. Every push to `main` triggers a deploy, so a change reaches the live site when its pull request is merged. Netlify runs the plain build. The checks run in GitHub Actions on each pull request.
 
 ## License
 
