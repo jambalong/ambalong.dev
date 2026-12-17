@@ -37,7 +37,7 @@ Not in the sitemap, so not in the table:
 | Sticky nav | "Ambalong" goes home. About, Software and Logs jump to their sections. A Contact button opens an email. |
 | Hero | A portrait photo, the name, the tagline "I build software and keep notes on it." and a Contact button. Icon links to GitHub, LinkedIn, X, YouTube and email. |
 | About (01) | A short introduction with links to LunrFast and Aetherphone and to the Pangu Terminal page. A list of what I work with. A Contact line with the email address. An Elsewhere list: GitHub, LinkedIn, X, YouTube. |
-| Software (02) | Five cards. Pangu Terminal has a screenshot, Live demo, How it works and Code buttons, and a list of its posts. LunrFast has a phone screenshot and a link to lunr.fast. Aetherphone has two screenshots and a Code link. Then two small cards: the PowerShell boot manager check and the Ruby chess game, each with a Code link. |
+| Software (02) | Five cards. Pangu Terminal has a screenshot, Live demo, How it works and Code buttons, and a list of its posts. LunrFast has a phone screenshot and a link to lunr.fast. Aetherphone has two screenshots, a My change link to the Blue Magic commit and a Code link. Then two small cards: the PowerShell boot manager check and the Ruby chess game, each with a Code link. |
 | Logs (03) | The current posts, newest first, each with date, title, description, read time and tags. Under "Older" the archived posts as dates and titles only. Each title opens the post. |
 | Footer | Name and year, "Built with Astro", a Privacy link and icon links to GitHub, X, YouTube and email. |
 
@@ -81,7 +81,7 @@ These open in a new tab. A visitor who clicks one should land somewhere real. Th
 - **Me:** GitHub (github.com/jambalong), LinkedIn, X (@ambalongdev), YouTube (@ambalongdev), email.
 - **Pangu Terminal:** the live demo (panguterminal.ambalong.dev) and the code on GitHub.
 - **LunrFast:** lunr.fast.
-- **Aetherphone:** the code on GitLab.
+- **Aetherphone:** the Blue Magic commit and the code on GitLab.
 - **Small projects:** efi-bootmgr-cert-check and chess on GitHub.
 - **Privacy page:** GoatCounter.
 - **Posts:** the video and article linked from the Kamal post.
