@@ -1,4 +1,4 @@
-/* The "Save file" look for the home page and /links.
+/* The "Save file" look for the home page, /links and the privacy page.
    Off-white on near-black, violet as the one accent, a pixel font only for short labels.
    Posts and the other pages keep the look in global.css. */
 
@@ -224,7 +224,8 @@ body.save .sv-slot[aria-selected="true"]:focus-visible {
 }
 .sv-photo {
   width: clamp(96px, 12vw, 128px);
-  height: clamp(96px, 12vw, 128px);
+  height: auto;
+  aspect-ratio: 5 / 6;
   object-fit: cover;
   filter: grayscale(1) contrast(1.1);
   border: 3px solid var(--sv-ink);
@@ -643,7 +644,6 @@ body.save .sv-slot[aria-selected="true"]:focus-visible {
 .sv-card .sv-photo {
   margin: 0 auto;
   width: 120px;
-  height: 120px;
 }
 .sv-card-name {
   margin: 16px 0 6px;
@@ -713,6 +713,39 @@ body.save .sv-slot[aria-selected="true"]:focus-visible {
   color: var(--sv-muted);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ─── Privacy ─── */
+
+.sv-read {
+  max-width: 680px;
+  margin: 24px auto 0;
+}
+.sv-read h1 {
+  margin: 0 0 20px;
+  font-weight: 800;
+  font-size: clamp(34px, 7vw, 52px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.sv-read h2 {
+  margin: 44px 0 12px;
+  font-weight: 800;
+  font-size: clamp(23px, 4vw, 28px);
+  line-height: 1.15;
+}
+.sv-read p {
+  margin: 0 0 14px;
+  color: var(--sv-text);
+}
+.sv-read a {
+  color: var(--sv-violet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sv-read p.sv-px {
+  margin: 36px 0 0;
+  color: var(--sv-muted);
 }
 
 /* ─── Motion ─── */

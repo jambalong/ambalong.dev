@@ -1,57 +1,49 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navigation from '@/components/Navigation.astro';
-import Footer from '@/components/Footer.astro';
+import SaveNav from '@/components/save/SaveNav.astro';
+import SaveFooter from '@/components/save/SaveFooter.astro';
 import { SITE } from '../config/site';
+import '@/styles/save.css';
 ---
 
-<Layout title="Privacy | John Alvin Ambalong" description="What this site collects, who handles it, and how to ask me to delete it.">
-  <Navigation />
+<Layout title="Privacy | John Alvin Ambalong" description="What this site collects, who handles it, and how to ask me to delete it." look="save">
+  <div class="sv-wrap">
+    <SaveNav />
 
-  <main id="main-content" class="dt-bg page-main">
-    <article class="page-column">
-      <p class="dt-eyebrow mb-3">Privacy</p>
-      <h1 class="dt-display mb-8 page-h1">What this site <em>collects</em></h1>
+    <main id="main-content">
+      <article class="sv-read">
+        <h1>What this site collects</h1>
 
-      <div class="flex flex-col gap-5 prose-links">
-        <p class="dt-body">This is a personal site, and it collects very little. This page says what it does collect and who handles it.</p>
-      </div>
+        <p>This is a personal site, and it collects very little. This page says what it does collect and who handles it.</p>
 
-      <h2 class="dt-display page-h2">Visit counts</h2>
-      <div class="flex flex-col gap-5 prose-links">
-        <p class="dt-body">
+        <h2>Visit counts</h2>
+        <p>
           I use <a href="https://www.goatcounter.com/">GoatCounter</a> to count visits. It records which pages get read and where visitors came from, along with basic details like browser and screen size. It sets no cookies and doesn't follow you to other sites. I use the numbers to see which posts people read.
         </p>
-      </div>
 
-      <h2 class="dt-display page-h2">Saved on your device</h2>
-      <div class="flex flex-col gap-5 prose-links">
-        <p class="dt-body">
+        <h2>Saved on your device</h2>
+        <p>
           If you turn on the 8-bit sound, your browser remembers that choice on your device. It isn't sent to me, and turning the sound off removes it.
         </p>
-      </div>
 
-      <h2 class="dt-display page-h2">Other companies that handle a visit</h2>
-      <div class="flex flex-col gap-5 prose-links">
-        <p class="dt-body">
+        <h2>Other companies that handle a visit</h2>
+        <p>
           The site is hosted on Netlify, which keeps ordinary server logs.
         </p>
-        <p class="dt-body">
+        <p>
           The fonts come from Google Fonts, so your browser asks Google for them and Google sees your IP address when it does. Two older posts embed Figma prototypes, which load from Figma only on those pages.
         </p>
-        <p class="dt-body">
+        <p>
           The site has no ads and no social media tracking pixels.
         </p>
-      </div>
 
-      <h2 class="dt-display page-h2">Questions or deletion requests</h2>
-      <ul class="page-list dt-body">
-        <li>Email me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</li>
-      </ul>
+        <h2>Questions or deletion requests</h2>
+        <p>Email me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
 
-      <p class="dt-mono mt-10">Last updated December 18, 2026.</p>
-    </article>
-  </main>
+        <p class="sv-px">Last updated December 18, 2026.</p>
+      </article>
+    </main>
 
-  <Footer />
+    <SaveFooter />
+  </div>
 </Layout>

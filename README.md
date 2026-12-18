@@ -1,6 +1,6 @@
 # ambalong.dev
 
-My personal site: one page with an introduction, my software and my logs. Built with Astro and Tailwind CSS. The home page and `/links/` have a "Save file" look in off-white on near-black. Posts and the other pages use an older dark theme with one purple accent.
+My personal site: one page with an introduction, my software and my logs. Built with Astro and Tailwind CSS. The home page, `/links/` and `/privacy/` have a "Save file" look in off-white on near-black. Posts and the other pages use an older dark theme with one purple accent.
 
 **Live Site:** [ambalong.dev](https://ambalong.dev)
 
@@ -75,7 +75,7 @@ Visit `http://localhost:4321` to see your local site.
 ├── src/
 │   ├── assets/                   # Images processed by Astro
 │   ├── components/
-│   │   ├── save/                 # The home page and /links/
+│   │   ├── save/                 # The home page, /links/ and /privacy/
 │   │   ├── Navigation.astro      # Nav and footer for the other pages
 │   │   ├── Footer.astro
 │   │   └── Icon.astro
@@ -92,7 +92,7 @@ Visit `http://localhost:4321` to see your local site.
 │   ├── pages/
 │   └── styles/
 │       ├── global.css            # Posts and the other pages
-│       └── save.css              # The home page and /links/, scoped under body.save
+│       └── save.css              # The home page, /links/ and /privacy/, scoped under body.save
 ├── astro.config.mjs
 └── package.json
 ```
@@ -108,7 +108,7 @@ Visit `http://localhost:4321` to see your local site.
 
 ## Design System
 
-These tokens are for posts and the other pages. The home page and `/links/` use the `--sv-` tokens at the top of `src/styles/save.css`, with Archivo for text and Silkscreen for short labels.
+These tokens are for posts and the other pages. The home page, `/links/` and `/privacy/` use the `--sv-` tokens at the top of `src/styles/save.css`, with Archivo for text and Silkscreen for short labels.
 
 ```css
 --dt-bg:            #0a0a0f  /* Deepest background */
