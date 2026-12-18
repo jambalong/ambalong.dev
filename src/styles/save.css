@@ -244,6 +244,16 @@ body.save .sv-slot[aria-selected="true"]:focus-visible {
   max-width: 34ch;
   text-wrap: pretty;
 }
+/* Under 812px the hero stacks into one column, so its content is centered like /links. */
+@media (max-width: 811px) {
+  .sv-hero-main {
+    align-items: center;
+    text-align: center;
+  }
+  .sv-hero-main .sv-btn-row {
+    justify-content: center;
+  }
+}
 .sv-continue {
   background: var(--sv-screen);
   display: flex;
