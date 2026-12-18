@@ -1,0 +1,52 @@
+---
+import LatestLog from './LatestLog.astro';
+import { formatDate, getPosts, postUrl } from '../../lib/posts';
+
+const posts = await getPosts();
+const current = posts.filter((p) => !p.data.archived);
+const older = posts.filter((p) => p.data.archived);
+const [latest, ...rest] = current;
+---
+
+<section id="logs" class="sv-section" aria-labelledby="logs-title">
+  <h2 id="logs-title" class="sv-h2">Logs</h2>
+  <p class="sv-lede" style="margin-bottom: 24px">Write-ups of how I built things, and what broke on the way.</p>
+
+  {latest && <LatestLog post={latest} />}
+
+  <ul class="sv-log-list">
+    {
+      rest.map((post) => (
+        <li>
+          <a href={postUrl(post)} class="sv-log-row">
+            <time class="sv-log-date sv-px" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <span class="sv-log-text">
+              <span class="sv-log-title">{post.data.title}</span>
+              <span class="sv-log-sum">{post.data.description}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    older.length > 0 && (
+      <>
+        <h3 class="sv-older">Older</h3>
+        <ul class="sv-log-list is-older">
+          {older.map((post) => (
+            <li>
+              <a href={postUrl(post)} class="sv-log-row">
+                <time class="sv-log-date sv-px" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                <span class="sv-log-text">
+                  <span class="sv-log-title">{post.data.title}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+</section>

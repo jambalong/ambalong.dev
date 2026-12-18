@@ -1,0 +1,724 @@
+/* The "Save file" look for the home page and /links.
+   Off-white on near-black, violet as the one accent, a pixel font only for short labels.
+   Posts and the other pages keep the look in global.css. */
+
+body.save {
+  --sv-bg: #111412;
+  --sv-panel: #181c19;
+  --sv-screen: #0c0e0d;
+  --sv-line: #2e342f;
+  --sv-ink: #ecede6;
+  --sv-text: #d9dbd3;
+  --sv-muted: #a7ada4;
+  --sv-violet: #cba6f7;
+  --sv-live: #7ee7a8;
+  --sv-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  background: var(--sv-bg);
+  color: var(--sv-ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+html:has(body.save) {
+  background: #111412;
+  scroll-padding-top: 16px;
+}
+
+body.save ::selection {
+  background: var(--sv-violet);
+  color: #111412;
+}
+
+body.save a:focus-visible,
+body.save button:focus-visible {
+  outline: 3px solid var(--sv-violet);
+  outline-offset: 3px;
+}
+
+body.save .skip-link {
+  background: var(--sv-panel);
+  border: 3px solid var(--sv-ink);
+  color: var(--sv-ink);
+  font-family: "Silkscreen", monospace;
+}
+
+.sv-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 20px 72px;
+}
+
+/* The pixel font, for short labels, buttons and statuses only. Source text stays in
+   sentence case so screen readers read words, and the font shows it in capitals. */
+.sv-px {
+  font-family: "Silkscreen", monospace;
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.sv-muted {
+  color: var(--sv-muted);
+}
+
+/* Notched pixel corners on panels and buttons. */
+.sv-notch {
+  clip-path: polygon(
+    0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+}
+a.sv-notch:focus-visible {
+  outline-offset: -9px;
+}
+
+.sv-h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 36px);
+  line-height: 1.1;
+}
+
+.sv-lede {
+  margin: 8px 0 20px;
+  color: var(--sv-muted);
+}
+
+/* ─── Top bar ─── */
+
+.sv-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0 20px;
+}
+.sv-nav-home {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 18px;
+  color: var(--sv-ink);
+  text-decoration: none;
+}
+.sv-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sv-nav-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 14px;
+  color: var(--sv-ink);
+  text-decoration: none;
+}
+.sv-sound {
+  min-height: 44px;
+  margin-left: 6px;
+  padding: 0 12px;
+  border: 3px solid var(--sv-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sv-ink);
+}
+.sv-sound[aria-pressed="true"] {
+  background: var(--sv-ink);
+  color: #111412;
+}
+
+/* ─── Buttons ─── */
+
+.sv-btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  font-size: 15px;
+  text-decoration: none;
+  border: 3px solid var(--sv-ink);
+}
+.sv-btn-ink {
+  background: var(--sv-ink);
+  color: #111412;
+}
+.sv-btn-line {
+  background: transparent;
+  color: var(--sv-ink);
+}
+.sv-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Press feedback and hover lift, from the Emil Kowalski rules: quick, quiet, pointer devices only. */
+.sv-press {
+  transition: transform 160ms var(--sv-ease-out), background-color 150ms ease, color 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.sv-press:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sv-lift {
+    transition: transform 200ms var(--sv-ease-out), background-color 150ms ease, color 150ms ease;
+  }
+  .sv-lift:hover {
+    transform: translateY(-2px);
+  }
+  .sv-press.sv-lift:active {
+    transform: scale(0.97);
+  }
+  .sv-btn-ink:hover {
+    background: #ffffff;
+  }
+  .sv-btn-line:hover,
+  .sv-link-row:hover {
+    background: #232824;
+  }
+  .sv-nav-link:hover,
+  .sv-log-row:hover .sv-log-title {
+    color: var(--sv-violet);
+  }
+}
+
+/* ─── Hero ─── */
+
+.sv-hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 4px;
+  border: 4px solid var(--sv-ink);
+  background: var(--sv-ink);
+  animation: sv-boot 520ms steps(8) both;
+}
+.sv-hero-main {
+  background: var(--sv-panel);
+  padding: clamp(22px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+}
+.sv-photo {
+  width: clamp(96px, 12vw, 128px);
+  height: clamp(96px, 12vw, 128px);
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.1);
+  border: 3px solid var(--sv-ink);
+}
+.sv-name {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(34px, 8.5vw, 64px);
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.sv-tagline {
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 21px);
+  color: var(--sv-text);
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+.sv-continue {
+  background: var(--sv-screen);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sv-continue-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 3px solid var(--sv-line);
+}
+.sv-live {
+  color: var(--sv-live);
+}
+.sv-continue-shot {
+  display: block;
+  position: relative;
+  flex: 1;
+  min-height: min(62vw, 420px);
+  overflow: hidden;
+}
+.sv-continue-shot img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+/* ─── About ─── */
+
+.sv-about {
+  margin-top: 88px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 28px 56px;
+}
+.sv-about p {
+  margin: 0 0 14px;
+  color: var(--sv-text);
+  max-width: 62ch;
+}
+.sv-about p.sv-muted {
+  color: var(--sv-muted);
+  margin-bottom: 0;
+}
+.sv-about a,
+.sv-text-link {
+  color: var(--sv-violet);
+  text-underline-offset: 3px;
+}
+.sv-h3 {
+  margin: 8px 0 10px;
+  font-weight: 700;
+  font-size: 19px;
+}
+.sv-loadout {
+  margin: 0;
+}
+.sv-loadout div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--sv-line);
+}
+.sv-loadout dt {
+  font-weight: 500;
+}
+.sv-loadout dd {
+  margin: 0;
+  color: var(--sv-muted);
+  text-align: right;
+}
+
+/* ─── Save files ─── */
+
+.sv-section {
+  margin-top: 96px;
+}
+.sv-files {
+  border: 4px solid var(--sv-ink);
+  background: var(--sv-panel);
+}
+.sv-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  background: var(--sv-line);
+  border-bottom: 4px solid var(--sv-ink);
+}
+.sv-slot {
+  position: relative;
+  display: block;
+  flex: 1 1 150px;
+  min-width: 0;
+  min-height: 80px;
+  text-align: left;
+  padding: 16px 14px 16px 34px;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+}
+.sv-slot[aria-selected="true"] {
+  background: var(--sv-ink);
+  color: #111412;
+}
+.sv-slot-mark {
+  position: absolute;
+  left: 13px;
+  top: 20px;
+  visibility: hidden;
+}
+.sv-slot[aria-selected="true"] .sv-slot-mark {
+  visibility: visible;
+}
+.sv-slot-name {
+  display: block;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.sv-slot-meta {
+  display: block;
+  margin-top: 6px;
+  color: var(--sv-muted);
+}
+.sv-slot[aria-selected="true"] .sv-slot-meta {
+  color: #3d433e;
+}
+/* Without JavaScript there are no slots to press, so every save file shows, one under another. */
+.sv-slots[hidden] {
+  display: none;
+}
+.sv-file {
+  padding: clamp(18px, 3.5vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 36px;
+  align-items: flex-start;
+}
+.sv-file + .sv-file {
+  border-top: 4px solid var(--sv-ink);
+}
+.sv-files.is-picker .sv-file + .sv-file {
+  border-top: 0;
+}
+.sv-file[hidden] {
+  display: none;
+}
+.sv-file.is-loaded {
+  animation: sv-swap 220ms var(--sv-ease-out) both;
+}
+.sv-file-body {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.sv-file-name {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.sv-file-status {
+  margin: 0;
+  color: var(--sv-muted);
+}
+.sv-file-status.is-live {
+  color: var(--sv-live);
+}
+.sv-file-status.is-progress {
+  color: var(--sv-violet);
+}
+.sv-file-desc {
+  margin: 0;
+  color: var(--sv-text);
+  max-width: 60ch;
+}
+.sv-steps {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sv-steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+}
+.sv-step-num {
+  font-size: 15px;
+  color: var(--sv-violet);
+}
+.sv-step-text {
+  color: var(--sv-muted);
+}
+.sv-step-text strong {
+  color: var(--sv-ink);
+  font-weight: 700;
+}
+.sv-stack {
+  margin: 0;
+  color: var(--sv-muted);
+}
+.sv-file .sv-btn {
+  font-size: 14px;
+  padding: 0 16px;
+}
+.sv-screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--sv-screen);
+  border: 3px solid var(--sv-line);
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 460px;
+}
+.sv-screen img {
+  display: block;
+  box-sizing: border-box;
+  height: auto;
+  width: 100%;
+}
+.sv-screen.is-phones img {
+  width: calc(50% - 6px);
+  max-width: 220px;
+}
+.sv-screen.is-phone img {
+  max-width: 240px;
+}
+
+/* ─── Logs ─── */
+
+.sv-logs-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.sv-log-card {
+  display: block;
+  border: 4px solid var(--sv-violet);
+  background: var(--sv-panel);
+  padding: clamp(18px, 3vw, 28px);
+  color: var(--sv-ink);
+  text-decoration: none;
+}
+.sv-log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  color: var(--sv-muted);
+}
+.sv-new {
+  background: var(--sv-violet);
+  color: #111412;
+  padding: 2px 7px;
+}
+.sv-log-card-title {
+  display: block;
+  margin-top: 12px;
+  font-weight: 800;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.sv-log-card-sum {
+  display: block;
+  margin-top: 8px;
+  color: var(--sv-text);
+  max-width: 62ch;
+}
+.sv-log-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sv-log-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--sv-line);
+  color: var(--sv-ink);
+  text-decoration: none;
+}
+.sv-log-date {
+  flex: 0 0 132px;
+  color: var(--sv-muted);
+  padding-top: 4px;
+}
+.sv-log-text {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.sv-log-title {
+  display: block;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.sv-log-sum {
+  display: block;
+  margin-top: 4px;
+  color: var(--sv-muted);
+  font-size: 16px;
+  max-width: 70ch;
+}
+.sv-log-list.is-older .sv-log-row {
+  padding: 12px 0;
+  color: var(--sv-text);
+}
+.sv-log-list.is-older .sv-log-title {
+  font-weight: 400;
+  font-size: 17px;
+}
+.sv-older {
+  margin: 36px 0 4px;
+  font-weight: 700;
+  font-size: 19px;
+}
+
+/* ─── Continue? footer ─── */
+
+.sv-footer {
+  margin-top: 96px;
+  border: 4px solid var(--sv-ink);
+  background: var(--sv-panel);
+  padding: clamp(28px, 6vw, 56px) 20px;
+  text-align: center;
+}
+.sv-footer-title {
+  margin: 0;
+  font-size: clamp(30px, 7vw, 48px);
+  line-height: 1.1;
+}
+.sv-footer-line {
+  margin: 10px 0 22px;
+  color: var(--sv-text);
+}
+.sv-footer .sv-btn-row {
+  justify-content: center;
+}
+.sv-footer-small {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 18px;
+  margin: 28px 0 0;
+  color: var(--sv-muted);
+}
+.sv-footer-small a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--sv-muted);
+}
+
+/* ─── /links ─── */
+
+.sv-links {
+  max-width: 500px;
+  margin: 4px auto 0;
+}
+.sv-card {
+  border: 4px solid var(--sv-ink);
+  background: var(--sv-panel);
+  padding: 26px 22px;
+  text-align: center;
+  animation: sv-boot 520ms steps(8) both;
+}
+.sv-card .sv-photo {
+  margin: 0 auto;
+  width: 120px;
+  height: 120px;
+}
+.sv-card-name {
+  margin: 16px 0 6px;
+  font-weight: 800;
+  font-size: clamp(28px, 8vw, 36px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.sv-card p {
+  margin: 0;
+  color: var(--sv-text);
+}
+.sv-links .sv-log-card {
+  margin-top: 14px;
+  padding: 16px 18px;
+}
+.sv-links .sv-log-card-title {
+  margin-top: 8px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.sv-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sv-link-row {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  border: 3px solid var(--sv-ink);
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+  text-decoration: none;
+}
+.sv-link-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 18px;
+}
+.sv-link-handle {
+  color: var(--sv-muted);
+  overflow-wrap: anywhere;
+  text-align: right;
+  text-transform: none;
+}
+.sv-links-foot {
+  margin: 22px 0 0;
+  text-align: center;
+  color: var(--sv-muted);
+}
+
+/* ─── Motion ─── */
+
+@keyframes sv-boot {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes sv-swap {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sv-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The hero and card keep their notched corners after the boot animation. */
+.sv-hero.sv-notch,
+.sv-card.sv-notch {
+  animation-fill-mode: backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-hero,
+  .sv-card,
+  .sv-file.is-loaded {
+    animation: sv-fade 200ms ease both;
+  }
+  .sv-press:active,
+  .sv-lift:hover {
+    transform: none;
+  }
+}

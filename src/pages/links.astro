@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import SaveNav from '@/components/save/SaveNav.astro';
+import LatestLog from '@/components/save/LatestLog.astro';
+import profile from '../assets/profile.jpg';
+import { SITE } from '../config/site';
+import { getPosts } from '../lib/posts';
+import '@/styles/save.css';
+
+const latest = (await getPosts()).find((p) => !p.data.archived);
+
+// The jambalong accounts first, then the @ambalongdev handles, then the site.
+const links = [
+  { name: 'GitHub', handle: 'jambalong', href: SITE.github },
+  { name: 'LinkedIn', handle: 'in/jambalong', href: SITE.linkedin },
+  { name: 'YouTube', handle: '@ambalongdev', href: SITE.youtube },
+  { name: 'X', handle: '@ambalongdev', href: SITE.x },
+  { name: 'TikTok', handle: '@ambalongdev', href: SITE.tiktok },
+  { name: 'Instagram', handle: '@ambalongdev', href: SITE.instagram },
+  { name: 'itch.io', handle: 'ambalongdev.itch.io', href: SITE.itch },
+  { name: 'Website', handle: 'ambalong.dev', href: '/' },
+];
+---
+
+<Layout
+  title="Links | John Alvin Ambalong"
+  description="Where to find John Alvin Ambalong: GitHub, LinkedIn, YouTube, X, TikTok, Instagram and itch.io."
+  look="save"
+>
+  <div class="sv-wrap">
+    <SaveNav />
+    <main id="main-content" class="sv-links">
+      <div class="sv-card sv-notch">
+        <Image
+          src={profile}
+          alt="Portrait of John Alvin, smiling, in dark-framed glasses."
+          width={240}
+          height={240}
+          fit="cover"
+          position="top"
+          class="sv-photo"
+          loading="eager"
+        />
+        <h1 class="sv-card-name">John Alvin Ambalong</h1>
+        <p>Developer. I build apps and tools for the games I play.</p>
+      </div>
+
+      {latest && <LatestLog post={latest} short />}
+
+      <ul class="sv-link-list" data-links>
+        {
+          links.map((l) => {
+            const external = l.href.startsWith('http');
+            return (
+              <li>
+                <a
+                  href={l.href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                  class="sv-link-row sv-press sv-lift"
+                  data-blip
+                >
+                  <span class="sv-link-name">{l.name}</span>
+                  <span class="sv-link-handle sv-px">{l.handle}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <p class="sv-links-foot sv-px">ambalong.dev/links</p>
+    </main>
+  </div>
+</Layout>

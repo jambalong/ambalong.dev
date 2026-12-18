@@ -8,6 +8,9 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/jambalong/',
   x: 'https://x.com/ambalongdev',
   youtube: 'https://www.youtube.com/@ambalongdev',
+  tiktok: 'https://www.tiktok.com/@ambalongdev',
+  instagram: 'https://www.instagram.com/ambalongdev/',
+  itch: 'https://ambalongdev.itch.io',
   xHandle: '@ambalongdev',
   goatcounterCode: 'jambalong',
 };

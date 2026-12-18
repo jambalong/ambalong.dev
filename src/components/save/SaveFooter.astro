@@ -1,0 +1,19 @@
+---
+import { SITE } from '../../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="sv-footer sv-notch">
+  <p class="sv-footer-title sv-px">Continue?</p>
+  <p class="sv-footer-line">Email is the best way to reach me.</p>
+  <div class="sv-btn-row">
+    <a href={`mailto:${SITE.email}`} class="sv-btn sv-btn-ink sv-px sv-press">Email me</a>
+    <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="sv-btn sv-btn-line sv-px sv-press">View GitHub</a>
+    <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="sv-btn sv-btn-line sv-px sv-press">View LinkedIn</a>
+  </div>
+  <p class="sv-footer-small sv-px">
+    <span style="min-height: 44px; display: inline-flex; align-items: center">{SITE.name} © {year}</span>
+    <a href="/privacy/">Privacy</a>
+  </p>
+</footer>
