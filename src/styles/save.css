@@ -688,9 +688,21 @@ body.save .sv-slot[aria-selected="true"]:focus-visible {
   text-transform: none;
 }
 .sv-links-foot {
-  margin: 22px 0 0;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 18px;
+  margin: 12px 0 0;
   color: var(--sv-muted);
+}
+.sv-links-foot a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--sv-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ─── Motion ─── */

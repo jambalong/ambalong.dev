@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect, type Page } from '@playwright/test';
 import { blockExternal, sitemapPaths } from './helpers';
 
@@ -113,6 +114,16 @@ test('/links centers the photo in its card', async ({ page }) => {
   expect(Math.abs((await middle('.sv-card .sv-photo')) - (await middle('.sv-card')))).toBeLessThan(2);
 });
 
+test('/links and the home page link to the privacy page, which covers the saved sound choice', async ({ page }) => {
+  await blockExternal(page);
+  for (const path of ['/', '/links/']) {
+    await page.goto(path);
+    await page.getByRole('link', { name: 'Privacy' }).click();
+    await expect(page).toHaveURL(/\/privacy\/$/);
+  }
+  await expect(page.locator('main')).toContainText('8-bit sound');
+});
+
 test('/links lists the accounts in order', async ({ page }) => {
   await blockExternal(page);
   await page.goto('/links/');
@@ -146,5 +157,7 @@ test('no page mentions Washington', async ({ request }) => {
   for (const path of await sitemapPaths(request)) {
     if (/washington/i.test(await (await request.get(path)).text())) problems.push(path);
   }
+  // The social card is an image, so check the page it is made from.
+  if (/washington/i.test(readFileSync('scripts/og-card.html', 'utf8'))) problems.push('scripts/og-card.html');
   expect(problems).toEqual([]);
 });

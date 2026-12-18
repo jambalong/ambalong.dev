@@ -11,9 +11,9 @@ The first cell of each row is the page address. Keep it in backticks.
 | Page | What a visitor sees and can do |
 |---|---|
 | `/` | The home page, in the "Save file" look. One long page: hero, About, Save files, Logs, and a "Continue?" footer. See below. |
-| `/links/` | A link page for social bios, in the same look. A card with the photo, name and one line, the latest log, then eight links in this order: GitHub, LinkedIn, YouTube, X, TikTok, Instagram, itch.io, Website. The nav at the top goes to the home page sections. |
+| `/links/` | A link page for social bios, in the same look. A card with the photo, name and one line, the latest log, then eight links in this order: GitHub, LinkedIn, YouTube, X, TikTok, Instagram, itch.io, Website. The nav at the top goes to the home page sections. A Privacy link sits at the bottom. |
 | `/projects/pangu-terminal/` | What Pangu Terminal does and how it is built, with a screenshot, a row of tags and three links: the code, the live demo and the post about why it was picked. Two body links lead to the posts about the schema and the deployment errors. |
-| `/privacy/` | What the site collects (GoatCounter), who else handles a visit (Netlify, Google Fonts, Figma on two posts), and an email address for deletion requests. Ends with the date it was last updated. |
+| `/privacy/` | What the site collects (GoatCounter), what it saves on your device (the 8-bit sound choice), who else handles a visit (Netlify, Google Fonts, Figma on two posts), and an email address for deletion requests. Ends with the date it was last updated. |
 | `/logs/from-a-droplet-to-a-free-tier/` | Post, 14 Aug 2026. |
 | `/logs/keeping-an-llm-call-from-breaking-a-page/` | Post, 8 May 2026. |
 | `/logs/teaching-an-inventory-to-craft/` | Post, 13 Mar 2026. |
