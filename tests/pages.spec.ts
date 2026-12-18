@@ -48,6 +48,13 @@ test('no page scrolls sideways on a phone', async ({ page, request }) => {
       width: window.innerWidth,
     }));
     if (scroll > width) problems.push(`${path}: ${scroll}px wide on a ${width}px screen`);
+
+    // Hidden save files have no width, so load each one and measure again.
+    for (const tab of await page.getByRole('tab').all()) {
+      await tab.click();
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (wide > width) problems.push(`${path} ${await tab.getAttribute('id')}: ${wide}px wide on a ${width}px screen`);
+    }
   }
   expect(problems, problems.join('\n')).toEqual([]);
 });

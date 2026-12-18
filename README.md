@@ -1,6 +1,6 @@
 # ambalong.dev
 
-My personal site: one page with an introduction, my software and my logs. Built with Astro and Tailwind CSS. It uses a custom dark theme with a near-black palette and one purple accent.
+My personal site: one page with an introduction, my software and my logs. Built with Astro and Tailwind CSS. The home page and `/links/` have a "Save file" look in off-white on near-black. Posts and the other pages use an older dark theme with one purple accent.
 
 **Live Site:** [ambalong.dev](https://ambalong.dev)
 
@@ -17,11 +17,12 @@ My personal site: one page with an introduction, my software and my logs. Built 
 
 ## Pages
 
-- `/` one page with a sticky nav and these sections:
+- `/` one page with these sections:
   - hero
-  - `#about` photo, introduction and contact links
-  - `#software` project cards, each listing the logs that belong to it
+  - `#about` introduction and what I work with
+  - `#projects` a picker of five projects, one shown at a time
   - `#logs` every post, newest first, with archived posts under "Older"
+- `/links/` a link page for social bios
 - `/logs/<slug>/` one post
 - `/privacy/` what the site collects (GoatCounter) and how to ask for deletion
 - `/projects/pangu-terminal/` what the project does and how it is built
@@ -74,14 +75,8 @@ Visit `http://localhost:4321` to see your local site.
 ├── src/
 │   ├── assets/                   # Images processed by Astro
 │   ├── components/
-│   │   ├── Navigation.astro
-│   │   ├── Hero.astro
-│   │   ├── Section.astro         # Shared wrapper for home page sections
-│   │   ├── AboutSection.astro
-│   │   ├── SoftwareSection.astro
-│   │   ├── ProjectLogs.astro     # The log list on a project card
-│   │   ├── LogsSection.astro
-│   │   ├── PostList.astro
+│   │   ├── save/                 # The home page and /links/
+│   │   ├── Navigation.astro      # Nav and footer for the other pages
 │   │   ├── Footer.astro
 │   │   └── Icon.astro
 │   ├── config/
@@ -91,9 +86,13 @@ Visit `http://localhost:4321` to see your local site.
 │   │   ├── blog/                 # Posts (Markdown)
 │   │   └── config.ts             # Content collection schema
 │   ├── layouts/Layout.astro
-│   ├── lib/posts.ts              # Post sorting, URLs, read time, date format
+│   ├── lib/
+│   │   ├── posts.ts              # Post sorting, URLs, read time, date format
+│   │   └── sound.ts              # The optional 8-bit sound, off by default
 │   ├── pages/
-│   └── styles/global.css
+│   └── styles/
+│       ├── global.css            # Posts and the other pages
+│       └── save.css              # The home page and /links/, scoped under body.save
 ├── astro.config.mjs
 └── package.json
 ```
@@ -104,10 +103,12 @@ Visit `http://localhost:4321` to see your local site.
 
 ## Adding a section
 
-1. Add a line to `src/config/sections.ts`. The nav link and the section number come from it.
-2. Add a component that wraps its content in `<Section id="...">`, and place it in `src/pages/index.astro` in the same order.
+1. Add a line to `src/config/sections.ts`. The nav link on every page comes from it.
+2. Add a component in `src/components/save/` with a `<section id="...">`, and place it in `src/pages/index.astro` in the same order.
 
 ## Design System
+
+These tokens are for posts and the other pages. The home page and `/links/` use the `--sv-` tokens at the top of `src/styles/save.css`, with Archivo for text and Silkscreen for short labels.
 
 ```css
 --dt-bg:            #0a0a0f  /* Deepest background */
@@ -120,8 +121,6 @@ Visit `http://localhost:4321` to see your local site.
 --dt-accent:        #7c6aff  /* Borders, fills, the italic word in headings */
 --dt-accent-text:   #9d8fff  /* Small purple text: eyebrows, links */
 ```
-
-The hero also has a faint grid texture (`.hero-texture`) and a purple glow (`.hero-glow-xl`) behind the name.
 
 ### Typography
 
@@ -168,7 +167,7 @@ Your content here.
 - `thumbnail` (optional): Path to an image in `/public`, used as the social card for the post. No current post sets one, so they all use `/og-image.png`
 - `tags` (required): Array of topic tags
 - `archived` (optional, default `false`): Moves the post under "Older" in the logs list
-- `project` (optional): Lists the post on that project's card. The allowed values are in `src/content/config.ts`, currently `pangu-terminal`
+- `project` (optional): Marks which project the post is about. No page shows it at the moment. The allowed values are in `src/content/config.ts`, currently `pangu-terminal`
 
 Read time is computed from the post body at 200 words a minute.
 

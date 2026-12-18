@@ -10,6 +10,7 @@ test('screenshot every page at desktop and phone width', async ({ page, request 
   test.setTimeout(180_000);
   mkdirSync(DIR, { recursive: true });
   const sizes = [
+    { name: '1440', width: 1440, height: 900 },
     { name: '1280', width: 1280, height: 800 },
     { name: '390', width: 390, height: 844 },
   ];

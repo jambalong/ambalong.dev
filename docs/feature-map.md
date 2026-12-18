@@ -14,13 +14,13 @@ The first cell of each row is the page address. Keep it in backticks.
 | `/links/` | A link page for social bios, in the same look. A card with the photo, name and one line, the latest log, then eight links in this order: GitHub, LinkedIn, YouTube, X, TikTok, Instagram, itch.io, Website. The nav at the top goes to the home page sections. |
 | `/projects/pangu-terminal/` | What Pangu Terminal does and how it is built, with a screenshot, a row of tags and three links: the code, the live demo and the post about why it was picked. Two body links lead to the posts about the schema and the deployment errors. |
 | `/privacy/` | What the site collects (GoatCounter), who else handles a visit (Netlify, Google Fonts, Figma on two posts), and an email address for deletion requests. Ends with the date it was last updated. |
-| `/logs/from-a-droplet-to-a-free-tier/` | Post, 14 Aug 2026.. |
-| `/logs/keeping-an-llm-call-from-breaking-a-page/` | Post, 8 May 2026.. |
-| `/logs/teaching-an-inventory-to-craft/` | Post, 13 Mar 2026.. |
-| `/logs/hashing-api-keys-in-rails/` | Post, 4 Mar 2026.. Has the most code blocks, so use it to check the copy button. |
-| `/logs/building-the-pangu-terminal-schema/` | Post, 8 Dec 2025.. |
-| `/logs/rails-kamal-deployment-errors/` | Post, 5 Nov 2025.. Links out to a video and an article. |
-| `/logs/wuthering-waves-planner-rails-postgresql/` | Post, 26 Oct 2025.. Has three images. |
+| `/logs/from-a-droplet-to-a-free-tier/` | Post, 14 Aug 2026. |
+| `/logs/keeping-an-llm-call-from-breaking-a-page/` | Post, 8 May 2026. |
+| `/logs/teaching-an-inventory-to-craft/` | Post, 13 Mar 2026. |
+| `/logs/hashing-api-keys-in-rails/` | Post, 4 Mar 2026. Has the most code blocks, so use it to check the copy button. |
+| `/logs/building-the-pangu-terminal-schema/` | Post, 8 Dec 2025. |
+| `/logs/rails-kamal-deployment-errors/` | Post, 5 Nov 2025. Links out to a video and an article. |
+| `/logs/wuthering-waves-planner-rails-postgresql/` | Post, 26 Oct 2025. Has three images. |
 | `/logs/a-reflection-on-the-app-design-process/` | Older post, 15 Jun 2025. Has an image and an embedded Figma prototype. |
 | `/logs/what-designing-for-a-real-user-taught-me/` | Older post, 1 Jun 2025. Has an image and an embedded Figma prototype. |
 | `/logs/diving-into-the-world-of-ux/` | Older post, 30 Apr 2025. Has two images. |
@@ -47,12 +47,14 @@ The home page and `/links/` use the "Save file" look (`src/styles/save.css`, sco
 
 ## On every page
 
+Rows marked "old look" do not apply to the home page and `/links/`. Their top bar wraps onto more lines on a phone and needs no menu button.
+
 | Feature | What a visitor sees and can do |
 |---|---|
 | Skip link | The first Tab press shows "Skip to content", which jumps past the nav. |
 | Nav (old look) | On every page but the home page and `/links/`: "Ambalong" goes home, About, Projects and Logs go to the home page sections, and a Contact button opens an email. |
-| Nav on a phone | Under 768px wide the links collapse behind a menu button. The button opens and closes them, choosing a link closes them, and Escape closes them and puts focus back on the button. |
-| Nav without JavaScript | On a phone with scripts off, the links show in a row and the dead menu button is hidden. |
+| Nav on a phone (old look) | Under 768px wide the links collapse behind a menu button. The button opens and closes them, choosing a link closes them, and Escape closes them and puts focus back on the button. |
+| Nav without JavaScript (old look) | On a phone with scripts off, the links show in a row and the dead menu button is hidden. |
 | Navigation highlight | On a post or the Pangu Terminal page, the matching nav link is marked as current. |
 | Footer (old look) | On every page but the home page and `/links/`: name and year, "Built with Astro", a Privacy link and icon links to GitHub, X, YouTube and email. |
 | Page details | A title, a description, a canonical address, a social card (Open Graph and X) and structured data for a person. Posts add structured data for the article. |

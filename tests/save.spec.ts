@@ -45,6 +45,18 @@ test.describe('save file picker', () => {
   });
 });
 
+test('keyboard focus is drawn inside the boxes that clip it', async ({ page }) => {
+  await blockExternal(page);
+  await page.goto('/');
+  for (const selector of ['.sv-slot >> nth=0', '.sv-slot >> nth=1', '.sv-continue-shot', 'a.sv-log-card']) {
+    const el = page.locator(selector);
+    await page.keyboard.press('Tab'); // the last input has to be a key for :focus-visible
+    await el.focus();
+    const offset = await el.evaluate((node) => parseFloat(getComputedStyle(node).outlineOffset));
+    expect(offset, selector).toBeLessThan(0);
+  }
+});
+
 test.describe('save files without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
