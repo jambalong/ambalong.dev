@@ -37,7 +37,7 @@ Every page uses the "Save file" look (`src/styles/save.css`, scoped under `body.
 
 | Part | What a visitor sees and can do |
 |---|---|
-| Top bar | "ambalong.dev" goes to the top. About, Projects and Logs jump to their sections. An "8-bit sound" button turns a short blip on button presses on or off. It is off by default, the choice is kept in `localStorage` (`ambalong-sound`) on that device, and the button is hidden without JavaScript. |
+| Top bar | "ambalong.dev" goes to the top. About, Projects and Logs jump to their sections. An "8-bit sound" button turns a short blip on button presses on or off. It is off by default, the choice is kept in `localStorage` (`ambalong-sound`) on that device, and the button is hidden without JavaScript. On a phone it is a small speaker icon beside the links. |
 | Hero | A grayscale portrait, the name, the tagline, a View projects button that jumps to the save files, and an Email me button. Beside it a "Continue · Pangu Terminal" screen with a Live label: a screenshot of the planner that opens the live demo. |
 | About | A short introduction with links to LunrFast, the Pangu Terminal page and Aetherphone, and a line about life off the keyboard. Beside it "What I work with": each tool with the project that uses it. |
 | Save files | A picker of five projects: Pangu Terminal, LunrFast, Aetherphone, Boot Cert Check and Chess. Clicking a slot loads that project. Arrow keys move between slots, Home and End jump to the first and last, Enter or Space loads one. Each project shows a status, a description, three numbered steps, its stack, buttons and screenshots. Without JavaScript the slots are hidden and all five show one under another. |
@@ -50,7 +50,7 @@ Every page uses the "Save file" look (`src/styles/save.css`, scoped under `body.
 | Feature | What a visitor sees and can do |
 |---|---|
 | Skip link | The first Tab press shows "Skip to content", which jumps past the nav. |
-| Nav | "ambalong.dev" goes to the home page. About, Projects and Logs go to its sections. The 8-bit sound button is there too. On a phone the nav wraps onto more lines, so there is no menu button, and every link works without JavaScript. |
+| Nav | "ambalong.dev" goes to the home page. About, Projects and Logs go to its sections. The 8-bit sound button is there too. On a phone the nav wraps onto a second line, so there is no menu button, and every link works without JavaScript. |
 | Navigation highlight | On a post or the Pangu Terminal page, the matching nav link is violet and underlined, and marked as current. |
 | Continue? footer | On every page but `/links/`: Email me, View GitHub and View LinkedIn buttons, the name and year and a Privacy link. |
 | Page details | A title, a description, a canonical address, a social card (Open Graph and X) and structured data for a person. Posts add structured data for the article. |

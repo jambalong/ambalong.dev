@@ -27,7 +27,13 @@ const { pathname } = Astro.url;
       ))
     }
     <li>
-      <button type="button" class="sv-sound sv-px sv-press" aria-pressed="false" data-sound-toggle hidden>8-bit sound</button>
+      {/* On a phone the label gives way to the speaker, so the nav fits in two rows. */}
+      <button type="button" class="sv-sound sv-px sv-press" aria-label="8-bit sound" aria-pressed="false" data-sound-toggle hidden>
+        <span class="sv-sound-text">8-bit sound</span>
+        <svg class="sv-sound-icon" viewBox="0 0 10 10" width="20" height="20" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M1 3h2v4H1zM3 2h1v6H3zM4 1h1v8H4zM6 4h1v2H6zM7 2h1v1H7zM8 3h1v4H8zM7 7h1v1H7z" />
+        </svg>
+      </button>
     </li>
   </ul>
 </nav>

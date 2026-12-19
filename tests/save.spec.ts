@@ -89,6 +89,26 @@ test.describe('8-bit sound', () => {
     await expect(page.getByRole('button', { name: '8-bit sound' })).toHaveAttribute('aria-pressed', 'false');
     expect(await page.evaluate(() => localStorage.getItem('ambalong-sound'))).toBeNull();
   });
+
+  test('is a speaker icon on a phone, beside the nav links, and keeps its name', async ({ page }) => {
+    await blockExternal(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: '8-bit sound' });
+    await expect(toggle.locator('svg')).toBeVisible();
+    await expect(toggle.locator('span')).toBeHidden();
+    const button = (await toggle.boundingBox())!;
+    const link = (await page.locator('.sv-nav-link').last().boundingBox())!;
+    expect(button.width).toBeGreaterThanOrEqual(44);
+    expect(Math.abs(button.y - link.y)).toBeLessThan(4);
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(toggle.locator('span')).toBeVisible();
+    await expect(toggle.locator('svg')).toBeHidden();
+  });
 });
 
 test('the sound toggle still turns on and off when storage is blocked', async ({ page }) => {
