@@ -500,9 +500,9 @@ body.save .sv-slot[aria-selected="true"]:focus-visible {
   width: calc(50% - 6px);
   max-width: 220px;
 }
-/* The phone body is part of the image. */
+/* The phone frames are part of the images. */
 .sv-screen.is-phone img {
-  max-width: 258px;
+  max-width: 260px;
 }
 
 /* ─── Logs ─── */
