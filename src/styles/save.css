@@ -225,7 +225,7 @@ body.save .sv-slot[aria-selected="true"]:focus-visible {
 .sv-photo {
   width: clamp(96px, 12vw, 128px);
   height: auto;
-  aspect-ratio: 5 / 6;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   filter: grayscale(1) contrast(1.1);
   border: 3px solid var(--sv-ink);
