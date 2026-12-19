@@ -1,6 +1,6 @@
 # ambalong.dev
 
-My personal site: one page with an introduction, my software and my logs. Built with Astro and Tailwind CSS. The home page, `/links/` and `/privacy/` have a "Save file" look in off-white on near-black. Posts and the other pages use an older dark theme with one purple accent.
+My personal site: one page with an introduction, my software and my logs. Built with Astro and Tailwind CSS. Every page has a "Save file" look in off-white on near-black.
 
 **Live Site:** [ambalong.dev](https://ambalong.dev)
 
@@ -75,10 +75,7 @@ Visit `http://localhost:4321` to see your local site.
 ├── src/
 │   ├── assets/                   # Images processed by Astro
 │   ├── components/
-│   │   ├── save/                 # The home page, /links/ and /privacy/
-│   │   ├── Navigation.astro      # Nav and footer for the other pages
-│   │   ├── Footer.astro
-│   │   └── Icon.astro
+│   │   └── save/                 # Nav, footer and the home page sections
 │   ├── config/
 │   │   ├── sections.ts           # Home page sections, used by the nav
 │   │   └── site.ts               # Name, links, GoatCounter code
@@ -91,8 +88,8 @@ Visit `http://localhost:4321` to see your local site.
 │   │   └── sound.ts              # The optional 8-bit sound, off by default
 │   ├── pages/
 │   └── styles/
-│       ├── global.css            # Posts and the other pages
-│       └── save.css              # The home page, /links/ and /privacy/, scoped under body.save
+│       ├── global.css            # Base rules
+│       └── save.css              # The look of every page, scoped under body.save
 ├── astro.config.mjs
 └── package.json
 ```

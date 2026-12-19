@@ -14,11 +14,16 @@ test.describe('navigation on a desktop', () => {
     }
   });
 
-  test('on other pages the nav shows its links and hides the phone menu button', async ({ page }) => {
+  test('on other pages the nav goes to the home page sections and marks where you are', async ({ page }) => {
     await blockExternal(page);
-    await page.goto('/projects/pangu-terminal/');
-    await expect(page.locator('.nav-menu-btn')).toBeHidden();
-    await expect(page.locator('.nav-links').getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('href', '/#projects');
+    for (const [path, current] of [['/projects/pangu-terminal/', 'Projects'], ['/logs/hashing-api-keys-in-rails/', 'Logs']]) {
+      await page.goto(path);
+      const nav = page.locator('.sv-nav');
+      await expect(nav.locator('[aria-current]')).toHaveText([current]);
+      await nav.getByRole('link', { name: 'Projects', exact: true }).click();
+      await expect(page).toHaveURL(/\/#projects$/);
+      await expect(page.locator('section#projects')).toBeInViewport();
+    }
   });
 
   test('the home page buttons and the latest log go where they say', async ({ page }) => {
@@ -48,46 +53,42 @@ test.describe('navigation on a desktop', () => {
   });
 });
 
-test.describe('navigation on a phone', () => {
-  test.use({ viewport: { width: 390, height: 844 } });
+// The nav wraps on a phone instead of hiding behind a menu button, so every link has to be there, with or without scripts.
+for (const javaScriptEnabled of [true, false]) {
+  test.describe(`navigation on a phone ${javaScriptEnabled ? 'with' : 'without'} JavaScript`, () => {
+    test.use({ viewport: { width: 390, height: 844 }, javaScriptEnabled });
 
-  test('the menu button opens the links, a link closes them, and Escape closes them', async ({ page }) => {
-    await blockExternal(page);
-    // The home page has its own nav with no menu button, so this runs on a page that keeps the old one.
-    await page.goto('/projects/pangu-terminal/');
-    const button = page.locator('.nav-menu-btn');
-    const links = page.locator('#nav-links');
-
-    await expect(button).toBeVisible();
-    await expect(links).toBeHidden();
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-
-    await button.click();
-    await expect(button).toHaveAttribute('aria-expanded', 'true');
-    await expect(links).toBeVisible();
-
-    // A link closes the menu before it leaves the page.
-    await links.getByRole('link', { name: 'Projects' }).evaluate((a) => a.addEventListener('click', (e) => e.preventDefault()));
-    await links.getByRole('link', { name: 'Projects' }).click();
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-
-    await button.click();
-    await expect(links).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await expect(button).toBeFocused();
+    test('every nav link shows, is big enough to tap and works', async ({ page }) => {
+      await blockExternal(page);
+      for (const path of ['/logs/hashing-api-keys-in-rails/', '/projects/pangu-terminal/', '/privacy/', '/no-such-page/']) {
+        await page.goto(path);
+        for (const label of ['ambalong.dev', 'About', 'Projects', 'Logs']) {
+          const link = page.locator('.sv-nav').getByRole('link', { name: label, exact: true });
+          await expect(link, `${label} on ${path}`).toBeInViewport({ ratio: 1 });
+          expect((await link.boundingBox())!.height, `${label} on ${path}`).toBeGreaterThanOrEqual(44);
+        }
+        // With no scripts there must be no button that does nothing.
+        if (!javaScriptEnabled) await expect(page.locator('.sv-nav button')).toBeHidden();
+        await page.locator('.sv-nav').getByRole('link', { name: 'About', exact: true }).click();
+        await expect(page).toHaveURL(/\/#about$/);
+      }
+    });
   });
-});
+}
 
-test.describe('navigation on a phone without JavaScript', () => {
-  test.use({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
-
-  test('the nav links are shown instead of a dead menu button', async ({ page }) => {
-    await blockExternal(page);
-    await page.goto('/projects/pangu-terminal/');
-    await expect(page.locator('.nav-menu-btn')).toBeHidden();
-    await expect(page.locator('#nav-links').getByRole('link', { name: 'About' })).toBeVisible();
-  });
+test('the Figma posts give the prototype room on a phone and a desktop', async ({ page }) => {
+  await blockExternal(page);
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const slug of ['a-reflection-on-the-app-design-process', 'what-designing-for-a-real-user-taught-me']) {
+      await page.goto(`/logs/${slug}/`);
+      const frame = page.locator('.figma-container iframe');
+      await expect(frame).toHaveAttribute('src', /^https:\/\/embed\.figma\.com\//);
+      const box = (await frame.boundingBox())!;
+      expect(box.height).toBeGreaterThan(500);
+      expect(box.width).toBeGreaterThan(width === 390 ? 300 : 600);
+    }
+  }
 });
 
 test.describe('code blocks in a post', () => {
@@ -98,6 +99,9 @@ test.describe('code blocks in a post', () => {
     await page.goto('/logs/hashing-api-keys-in-rails/');
     const wrapper = page.locator('.code-block-wrapper').first();
     await expect(wrapper).toBeVisible();
+    // The button shows without hovering, because a phone cannot hover.
+    await expect(wrapper.locator('.copy-btn')).toHaveCSS('opacity', '1');
+    await expect(wrapper.locator('.code-lang')).toHaveText('ruby');
     const code = (await wrapper.locator('pre code').innerText()).trim();
     expect(code.length).toBeGreaterThan(0);
 

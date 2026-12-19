@@ -1,38 +1,32 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import Navigation from '@/components/Navigation.astro';
-import Footer from '@/components/Footer.astro';
-
-const pathname = Astro.url.pathname;
+import SaveNav from '@/components/save/SaveNav.astro';
+import SaveFooter from '@/components/save/SaveFooter.astro';
 ---
 
 <Layout title="404 | John Alvin Ambalong">
-  <div class="dt-bg min-h-screen flex flex-col">
-    <Navigation />
+  <div class="sv-wrap">
+    <SaveNav />
 
-    <main id="main-content" class="flex-1 flex items-center justify-center px-6">
-      <div class="w-full max-w-4xl mx-auto">
-
-        <p class="dt-eyebrow mb-4">404</p>
-
-        <h1 class="dt-display mb-6" style="font-size: clamp(32px, 5vw, 56px)">
-          Page <em>not found</em>
-        </h1>
-
-        <div class="dt-rule mb-8" style="max-width: 320px" />
-
-        <p class="dt-body mb-3">
-          The path you're looking for doesn't exist or has been moved.
-        </p>
-        <p class="dt-mono mb-10">
-          {pathname}
-        </p>
-
-        <a href="/" class="dt-btn-primary">Return Home</a>
-
+    <main id="main-content">
+      <div class="sv-lost sv-notch">
+        <p class="sv-lost-code sv-px">404</p>
+        <h1>Page not found</h1>
+        <p>The path you're looking for doesn't exist or has been moved.</p>
+        <p class="sv-lost-path" data-path hidden></p>
+        <a href="/" class="sv-btn sv-btn-ink sv-px sv-press">Return Home</a>
       </div>
     </main>
 
-    <Footer />
+    <SaveFooter />
   </div>
 </Layout>
+
+<script>
+  // One file answers every missing address, so the address is only known in the browser.
+  const path = document.querySelector<HTMLElement>('[data-path]');
+  if (path) {
+    path.textContent = location.pathname;
+    path.hidden = false;
+  }
+</script>
