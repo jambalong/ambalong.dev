@@ -922,6 +922,10 @@ body.save .sv-slot[aria-selected="true"]:focus-visible {
   font-size: 14px;
   line-height: 1.75;
 }
+/* The theme's comment color is too faint to read on this background. */
+.sv-post pre span[style*="#8B8B8B94"] {
+  color: var(--sv-muted) !important;
+}
 .sv-post .code-block-wrapper {
   margin: 28px 0;
   border: 3px solid var(--sv-line);

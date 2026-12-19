@@ -105,39 +105,36 @@ Visit `http://localhost:4321` to see your local site.
 
 ## Design System
 
-These tokens are for posts and the other pages. The home page, `/links/` and `/privacy/` use the `--sv-` tokens at the top of `src/styles/save.css`, with Archivo for text and Silkscreen for short labels.
+Every page uses the tokens at the top of `src/styles/save.css`.
 
 ```css
---dt-bg:            #0a0a0f  /* Deepest background */
---dt-surface:       #111118  /* Card / section surface */
---dt-border:        #1e1e2e  /* Decorative hairlines only */
---dt-border-strong: #6a6a88  /* Input borders, screenshot frame */
---dt-text:          #e8e8f0  /* Headings, strong text */
---dt-mid:           #b4b4c8  /* Body copy */
---dt-muted:         #8f8fa8  /* Labels, dates, tags */
---dt-accent:        #7c6aff  /* Borders, fills, the italic word in headings */
---dt-accent-text:   #9d8fff  /* Small purple text: eyebrows, links */
+--sv-bg:     #121212  /* Page background */
+--sv-panel:  #1a1a1a  /* Panels, bars, inline code */
+--sv-screen: #0d0d0d  /* Behind screenshots and code */
+--sv-line:   #2f2f2f  /* Borders and dividers */
+--sv-ink:    #ededed  /* Headings, strong text, main borders */
+--sv-text:   #d9d9d9  /* Body copy */
+--sv-muted:  #a8a8a8  /* Labels, dates, captions */
+--sv-violet: #cba6f7  /* The one accent: links, focus, the current nav link */
+--sv-live:   #7ee7a8  /* The Live label */
 ```
 
 ### Typography
 
-| Token | Font | Usage |
-|-------|------|-------|
-| `--font-display` | Instrument Serif | Headings, titles |
-| `--font-body` | Space Grotesk | Body copy |
-| `--font-mono` | DM Mono | Eyebrows, labels, tags |
+| Font | Usage |
+|------|-------|
+| Archivo | Headings and body copy |
+| Silkscreen | Short labels, buttons and dates only (`.sv-px`) |
+| DM Mono | Code |
 
-### Key Utility Classes
+### Key Classes
 
-- `.dt-display` for Instrument Serif headings
-- `.dt-eyebrow` for DM Mono uppercase labels
-- `.dt-body` for body copy
-- `.dt-tag` for tags
-- `.dt-card` for surface cards
-- `.dt-btn-primary` and `.dt-btn-ghost` for buttons
-- `.blog-article` for post typography
+- `.sv-wrap` for the page column
+- `.sv-read` for pages of text, with `.sv-post` added on posts
+- `.sv-btn` with `.sv-btn-ink` or `.sv-btn-line` for buttons
+- `.sv-notch` for notched pixel corners
 
-Code blocks in posts keep the colors of the Vesper syntax theme.
+Code blocks in posts keep the colors of the Vesper syntax theme, apart from comments, which are lighter so they can be read.
 
 ## Adding Posts
 
@@ -174,7 +171,7 @@ A change is done when it is proven, not when it is written. `docs/feature-map.md
 
 - every page in the sitemap loads, has one `h1`, a title and a description, and has no broken images or sideways scroll
 - every internal link and in-page anchor resolves, and every old address in `public/_redirects` leads somewhere real
-- the phone menu, the copy button and the home page buttons work
+- the nav, the copy button and the home page buttons work
 - the copy rules hold on the built pages
 - `docs/feature-map.md` lists every page
 
