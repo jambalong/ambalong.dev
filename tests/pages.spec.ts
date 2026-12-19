@@ -63,6 +63,7 @@ test('an unknown address shows the 404 page with a way home', async ({ page }) =
   const res = await page.goto('/this-page-does-not-exist/');
   expect(res?.status()).toBe(404);
   await expect(page.locator('h1')).toContainText('not found');
+  await expect(page.locator('[data-path]')).toHaveText('/this-page-does-not-exist/');
   await page.getByRole('link', { name: 'Return Home' }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('h1')).toContainText('John Alvin');

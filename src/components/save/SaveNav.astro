@@ -7,6 +7,7 @@ interface Props {
 }
 const { home = false } = Astro.props;
 const base = home ? '' : '/';
+const { pathname } = Astro.url;
 ---
 
 <nav class="sv-nav" aria-label="Main">
@@ -15,7 +16,13 @@ const base = home ? '' : '/';
     {
       SECTIONS.map((s) => (
         <li>
-          <a href={`${base}#${s.id}`} class="sv-nav-link sv-px sv-press">{s.label}</a>
+          <a
+            href={`${base}#${s.id}`}
+            class="sv-nav-link sv-px sv-press"
+            aria-current={s.path && pathname.startsWith(s.path) ? 'true' : undefined}
+          >
+            {s.label}
+          </a>
         </li>
       ))
     }

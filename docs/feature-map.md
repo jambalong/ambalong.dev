@@ -12,7 +12,7 @@ The first cell of each row is the page address. Keep it in backticks.
 |---|---|
 | `/` | The home page, in the "Save file" look. One long page: hero, About, Save files, Logs, and a "Continue?" footer. See below. |
 | `/links/` | A link page for social bios, in the same look. A card with the photo, name and one line, the latest log, then eight links in this order: GitHub, LinkedIn, YouTube, X, TikTok, Instagram, itch.io, Website. The nav at the top goes to the home page sections. A Privacy link sits at the bottom. |
-| `/projects/pangu-terminal/` | What Pangu Terminal does and how it is built, with a screenshot, a row of tags and three links: the code, the live demo and the post about why it was picked. Two body links lead to the posts about the schema and the deployment errors. |
+| `/projects/pangu-terminal/` | What Pangu Terminal does and how it is built, with a screenshot, a line of tools, buttons for the live demo and the code, and a link to the post about why it was picked. Two body links lead to the posts about the schema and the deployment errors. |
 | `/privacy/` | What the site collects (GoatCounter), what it saves on your device (the 8-bit sound choice), who else handles a visit (Netlify, Google Fonts, Figma on two posts), and an email address for deletion requests. Ends with the date it was last updated. It has the same top bar and "Continue?" footer as the home page. |
 | `/logs/from-a-droplet-to-a-free-tier/` | Post, 14 Aug 2026. |
 | `/logs/keeping-an-llm-call-from-breaking-a-page/` | Post, 8 May 2026. |
@@ -28,12 +28,12 @@ The first cell of each row is the page address. Keep it in backticks.
 
 Not in the sitemap, so not in the table:
 
-- **Any address that does not exist** shows the 404 page: "Page not found", the address that was asked for and a Return Home button.
+- **Any address that does not exist** shows the 404 page: "Page not found", the address that was asked for (needs JavaScript) and a Return Home button.
 - **`/resume.pdf`** is a file in `public/`. Nothing on the site links to it.
 
 ## The home page, top to bottom
 
-The home page, `/links/` and `/privacy/` use the "Save file" look (`src/styles/save.css`, scoped under `body.save`). Every other page keeps the old look, nav and footer.
+Every page uses the "Save file" look (`src/styles/save.css`, scoped under `body.save`).
 
 | Part | What a visitor sees and can do |
 |---|---|
@@ -47,16 +47,12 @@ The home page, `/links/` and `/privacy/` use the "Save file" look (`src/styles/s
 
 ## On every page
 
-Rows marked "old look" do not apply to the home page, `/links/` and `/privacy/`. Their top bar wraps onto more lines on a phone and needs no menu button.
-
 | Feature | What a visitor sees and can do |
 |---|---|
 | Skip link | The first Tab press shows "Skip to content", which jumps past the nav. |
-| Nav (old look) | On every page but the home page, `/links/` and `/privacy/`: "Ambalong" goes home, About, Projects and Logs go to the home page sections, and a Contact button opens an email. |
-| Nav on a phone (old look) | Under 768px wide the links collapse behind a menu button. The button opens and closes them, choosing a link closes them, and Escape closes them and puts focus back on the button. |
-| Nav without JavaScript (old look) | On a phone with scripts off, the links show in a row and the dead menu button is hidden. |
-| Navigation highlight | On a post or the Pangu Terminal page, the matching nav link is marked as current. |
-| Footer (old look) | On every page but the home page, `/links/` and `/privacy/`: name and year, "Built with Astro", a Privacy link and icon links to GitHub, X, YouTube and email. |
+| Nav | "ambalong.dev" goes to the home page. About, Projects and Logs go to its sections. The 8-bit sound button is there too. On a phone the nav wraps onto more lines, so there is no menu button, and every link works without JavaScript. |
+| Navigation highlight | On a post or the Pangu Terminal page, the matching nav link is violet and underlined, and marked as current. |
+| Continue? footer | On every page but `/links/`: Email me, View GitHub and View LinkedIn buttons, the name and year and a Privacy link. |
 | Page details | A title, a description, a canonical address, a social card (Open Graph and X) and structured data for a person. Posts add structured data for the article. |
 | Visit counting | GoatCounter counts visits in the production build only. It sets no cookies. |
 | Security headers | Netlify sends the headers in `public/_headers`. The dev and preview servers do not, so check them on a deploy. |
@@ -66,7 +62,7 @@ Rows marked "old look" do not apply to the home page, `/links/` and `/privacy/`.
 | Feature | What a visitor sees and can do |
 |---|---|
 | Header | Title, date and read time. |
-| Code blocks | Each block has a language label and a copy button. The button copies the code and shows "copied" for two seconds. |
+| Code blocks | Each block has a bar with its language and a copy button, which shows without hovering. The button copies the code and shows "copied" for two seconds. Long lines scroll inside the block. |
 | Images and embeds | Images from `public/images/posts/`. Two posts embed a Figma prototype, which loads from Figma only on those pages. |
 | Links to other posts | Several posts link to each other with addresses like `/logs/<slug>/`. |
 
@@ -100,7 +96,7 @@ These open in a new tab. A visitor who clicks one should land somewhere real. Th
 | Forbidden strings and em dashes in the built site | `npm run check` (`scripts/check-dist.mjs`) |
 | Pages load, no broken images, no sideways scroll, 404 page | `tests/pages.spec.ts` |
 | Internal links, anchors, `noopener`, old addresses | `tests/links.spec.ts` |
-| Nav, phone menu, copy button, buttons and cards | `tests/interactions.spec.ts` |
+| Nav on desktop and phone, with and without JavaScript, copy button, Figma embeds, buttons and cards | `tests/interactions.spec.ts` |
 | Save file picker, 8-bit sound, `/links/` order, no location or email address in the text | `tests/save.spec.ts` |
 | Copy rules on the built pages | `tests/copy.spec.ts` |
 | This file lists every page | `tests/feature-map.spec.ts` |

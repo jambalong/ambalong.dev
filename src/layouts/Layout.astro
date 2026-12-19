@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import '@/styles/save.css';
 import { SITE } from '@/config/site';
 
 interface Props {
@@ -8,8 +9,6 @@ interface Props {
   ogImage?: string;
   canonicalURL?: string;
   ogType?: string;
-  /** "save" is the Save file look of the home page, /links and the privacy page. */
-  look?: 'save';
 }
 
 const {
@@ -18,7 +17,6 @@ const {
   ogImage = "/og-image.png",
   canonicalURL = new URL(Astro.url.pathname, Astro.site).toString(),
   ogType = "website",
-  look,
 } = Astro.props;
 
 const jsonLd = {
@@ -75,39 +73,17 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,800;1,400&family=DM+Mono&family=Silkscreen&display=swap"
       rel="stylesheet"
     />
-    {
-      look === 'save' && (
-        <link
-          href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Silkscreen&display=swap"
-          rel="stylesheet"
-        />
-      )
-    }
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <meta name="generator" content={Astro.generator} />
     <slot name="head" />
-    <noscript>
-      <style>
-        /* Without JavaScript the phone menu button does nothing, so show the links.
-           This block comes before the main stylesheet, so each selector starts with
-           html to outrank the phone-menu rules there. */
-        @media (max-width: 767px) {
-          html { scroll-padding-top: 0; }
-          html .site-header { position: static; }
-          html .site-nav { flex-wrap: wrap; }
-          html .nav-links { display: flex; position: static; order: 1; width: 100%; flex-direction: row; flex-wrap: wrap; padding: 0; border: 0; }
-          html .nav-menu-btn { display: none; }
-        }
-      </style>
-    </noscript>
   </head>
-  <body class={look}>
+  <body class="save">
     <a href="#main-content" class="skip-link">Skip to content</a>
     <slot />
     {
