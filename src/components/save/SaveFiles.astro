@@ -3,9 +3,9 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import panguInventory from '../../assets/pangu-inventory-plan.png';
 import panguAdvisor from '../../assets/pangu-farming-advisor.png';
-import lunrToday from '../../assets/lunrfast-today-dark.png';
-import aetherList from '../../assets/aetherphone-list.png';
-import aetherSpell from '../../assets/aetherphone-spell-detail.png';
+import lunrToday from '../../assets/lunrfast-today-framed.png';
+import aetherList from '../../assets/aetherphone-list-framed.png';
+import aetherSpell from '../../assets/aetherphone-spell-detail-framed.png';
 import bootCode from '../../assets/boot-cert-check-code.png';
 import chessBoard from '../../assets/chess-board.png';
 
@@ -147,9 +147,9 @@ const files: SaveFile[] = [
 ];
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
-const widthsFor = (frame: SaveFile['frame']) => (frame === 'wide' ? [600, 1100] : [240, 440]);
+const widthsFor = (frame: SaveFile['frame']) => (frame === 'wide' ? [600, 1100] : frame === 'phone' ? [260, 520] : [220, 375]);
 const sizesFor = (frame: SaveFile['frame']) =>
-  frame === 'wide' ? '(min-width: 1120px) 560px, 92vw' : frame === 'phone' ? '240px' : '220px';
+  frame === 'wide' ? '(min-width: 1120px) 560px, 92vw' : frame === 'phone' ? '260px' : '220px';
 ---
 
 <section id="projects" class="sv-section" aria-labelledby="projects-title">
