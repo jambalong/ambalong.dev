@@ -500,15 +500,14 @@ body.save .sv-slot[aria-selected="true"]:focus-visible {
   width: calc(50% - 6px);
   max-width: 220px;
 }
+/* A phone body around the screenshot. Its corners are transparent, so the body shows behind them.
+   The radius is the screen's own corner plus the padding. */
 .sv-screen.is-phone img {
-  max-width: 240px;
-}
-/* A thin edge so a dark phone stands out from the dark frame. The corners are
-   transparent, and drop-shadow follows them where a border would not. */
-.sv-screen.is-phone img {
-  --edge: #3e3e3e;
-  filter: drop-shadow(1px 0 0 var(--edge)) drop-shadow(-1px 0 0 var(--edge)) drop-shadow(0 1px 0 var(--edge))
-    drop-shadow(0 -1px 0 var(--edge));
+  max-width: 260px;
+  padding: 9px;
+  background: #1c1c1c;
+  border: 1px solid #555;
+  border-radius: 31px;
 }
 
 /* ─── Logs ─── */
