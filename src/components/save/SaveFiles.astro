@@ -147,7 +147,7 @@ const files: SaveFile[] = [
 ];
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
-const widthsFor = (frame: SaveFile['frame']) => (frame === 'wide' ? [600, 1120] : frame === 'phone' ? [260, 520] : [220, 375]);
+const widthsFor = (frame: SaveFile['frame']) => (frame === 'wide' ? [600, 1120] : frame === 'phone' ? [260, 520] : [220, 452]);
 const sizesFor = (frame: SaveFile['frame']) =>
   frame === 'wide' ? '(min-width: 1120px) 560px, 92vw' : frame === 'phone' ? '260px' : '220px';
 ---
