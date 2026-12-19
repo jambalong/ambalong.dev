@@ -1,0 +1,35 @@
+---
+// "What I work with", each tagged with the project that uses it.
+const loadout = [
+  { tool: 'Ruby on Rails and Hotwire', project: 'Pangu Terminal' },
+  { tool: 'C#', project: 'Aetherphone' },
+  { tool: 'PowerShell', project: 'Boot Cert Check' },
+  { tool: 'Ruby', project: 'Chess' },
+];
+---
+
+<section id="about" class="sv-about" aria-labelledby="about-title">
+  <div>
+    <h2 id="about-title" class="sv-h2" style="margin-bottom: 16px">About</h2>
+    <p>
+      I build web and mobile apps. Right now I'm building <a href="https://lunr.fast" target="_blank" rel="noopener noreferrer">LunrFast</a>, a fasting app for iOS and Android that keeps your food and fasting history on your phone. The biggest thing I've finished is <a href="/projects/pangu-terminal/">Pangu Terminal</a>, a Rails app that works out what you still need to farm in Wuthering Waves.
+    </p>
+    <p>
+      I also contribute to <a href="https://gitlab.com/aetherphone/ffxiv-aetherphone" target="_blank" rel="noopener noreferrer">Aetherphone</a>, an open source plugin that puts a phone inside Final Fantasy XIV. Most of my recent work is on its Collections app.
+    </p>
+    <p class="sv-muted">Off the keyboard I play roguelikes, fuss over mics and headphones, cook dinner and train at the gym.</p>
+  </div>
+  <div>
+    <h3 class="sv-h3">What I work with</h3>
+    <dl class="sv-loadout">
+      {
+        loadout.map((l) => (
+          <div>
+            <dt>{l.tool}</dt>
+            <dd class="sv-px">{l.project}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

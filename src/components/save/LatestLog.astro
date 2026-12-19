@@ -1,0 +1,21 @@
+---
+import { formatDate, postUrl, readTime, type Post } from '../../lib/posts';
+
+interface Props {
+  post: Post;
+  /** The short card on /links shows the date and title only. */
+  short?: boolean;
+}
+const { post, short = false } = Astro.props;
+const minutes = readTime(post).replace(' read', '');
+---
+
+<a href={postUrl(post)} class="sv-log-card sv-notch sv-lift">
+  <span class="sv-log-meta sv-px">
+    <span class="sv-new">{short ? 'New log' : 'New'}</span>
+    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+    {!short && <span>{[minutes, ...post.data.tags].join(' · ')}</span>}
+  </span>
+  <span class="sv-log-card-title">{post.data.title}</span>
+  {!short && <span class="sv-log-card-sum">{post.data.description}</span>}
+</a>

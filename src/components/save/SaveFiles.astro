@@ -1,0 +1,275 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import panguInventory from '../../assets/pangu-inventory-plan.png';
+import panguAdvisor from '../../assets/pangu-farming-advisor.png';
+import lunrToday from '../../assets/lunrfast-today-dark.png';
+import aetherList from '../../assets/aetherphone-list.png';
+import aetherSpell from '../../assets/aetherphone-spell-detail.png';
+import bootCode from '../../assets/boot-cert-check-code.png';
+import chessBoard from '../../assets/chess-board.png';
+
+interface SaveFile {
+  id: string;
+  name: string;
+  /** The short line under the name on its slot. */
+  slot: string;
+  status: string;
+  tone?: 'live' | 'progress';
+  desc: string;
+  steps: { title: string; text: string }[];
+  stack: string;
+  links: { label: string; href: string }[];
+  /** "phones" sets phone screenshots side by side, "phone" one phone, "wide" a full-width screen. */
+  frame: 'wide' | 'phones' | 'phone';
+  shots: { src: ImageMetadata; alt: string }[];
+}
+
+const gh = 'https://github.com/jambalong';
+
+const files: SaveFile[] = [
+  {
+    id: 'pangu-terminal',
+    name: 'Pangu Terminal',
+    slot: 'Rails · 2026',
+    status: 'Live · Finished 2026',
+    tone: 'live',
+    desc: 'A planner for the game Wuthering Waves. You pick the characters and weapons you want to level up and enter what you already have. It works out what you still need and what you could craft instead of farming. Then it estimates how many runs the rest will take. This was my community college capstone.',
+    steps: [
+      { title: 'Create a plan', text: 'Pick a Resonator or Weapon and the levels you want.' },
+      { title: 'Track your inventory', text: 'Enter what you own. It counts what you can craft.' },
+      { title: 'See what to farm', text: 'Run estimates by source, and where to go first.' },
+    ],
+    stack: 'Rails · PostgreSQL · Hotwire · REST API',
+    links: [
+      { label: 'Open live demo', href: 'https://panguterminal.ambalong.dev' },
+      { label: 'Read how it works', href: '/projects/pangu-terminal/' },
+      { label: 'View code', href: `${gh}/pangu-terminal` },
+    ],
+    frame: 'wide',
+    shots: [
+      {
+        src: panguInventory,
+        alt: 'Pangu Terminal inventory filtered to one plan, with green bars on materials you have enough of, red bars on ones you are short of, and craftable counts in the corners.',
+      },
+      {
+        src: panguAdvisor,
+        alt: 'Farming advisor giving a written plan for which runs to do first, above a breakdown of every material still needed.',
+      },
+    ],
+  },
+  {
+    id: 'lunrfast',
+    name: 'LunrFast',
+    slot: 'iOS · Android',
+    status: 'In progress',
+    tone: 'progress',
+    desc: 'A fasting app for iOS and Android with a timer, a simple food log and small private circles for fasting together. Your food and fasting history stay on your phone.',
+    steps: [
+      { title: 'Time your fast', text: 'Pick a goal, like 16 hours, and the timer tracks how far along you are.' },
+      { title: 'Log your food', text: 'Keep a simple log of what you eat.' },
+      { title: 'Fast with friends', text: 'Join a small private circle and fast together.' },
+    ],
+    stack: 'Mobile app · iOS and Android',
+    links: [{ label: 'Join the waitlist', href: 'https://lunr.fast' }],
+    frame: 'phone',
+    shots: [
+      {
+        src: lunrToday,
+        alt: 'The LunrFast Today screen in dark mode: a violet ring showing 8 hours 24 minutes into a 12 hour fast, with an End fast button and a row of moods.',
+      },
+    ],
+  },
+  {
+    id: 'aetherphone',
+    name: 'Aetherphone',
+    slot: 'C# · Open source',
+    status: 'Open source · Contributor',
+    desc: "I contribute to Aetherphone, an open source plugin that puts a phone inside Final Fantasy XIV. My latest change added Blue Magic to its Collections app, so you can track which spells you've learned.",
+    steps: [
+      { title: 'See your progress', text: "See how many of the 124 spells you've learned. You can search the list too." },
+      { title: 'Filter by source', text: 'Narrow the list to quests, dungeons, trials and more.' },
+      { title: 'Open a spell', text: 'See where to get it, how rare it is and what it does.' },
+    ],
+    stack: 'C# · Collections app · Blue Magic, 124 spells',
+    links: [
+      { label: 'See my change', href: 'https://gitlab.com/aetherphone/ffxiv-aetherphone/-/commit/ec8faba9dab4d5f47ba83945a82ed5ce8844d7db' },
+      { label: 'View code', href: 'https://gitlab.com/aetherphone/ffxiv-aetherphone' },
+    ],
+    frame: 'phones',
+    shots: [
+      { src: aetherList, alt: 'Aetherphone Collections app listing Blue Magic spells, with 32 of 124 collected.' },
+      { src: aetherSpell, alt: 'Aetherphone detail screen for the Water Cannon spell, showing its rarity and how to get it.' },
+    ],
+  },
+  {
+    id: 'boot-cert-check',
+    name: 'Boot Cert Check',
+    slot: 'PowerShell',
+    status: 'Script',
+    desc: "A PowerShell script that tells you whether a Windows PC boots with Microsoft's new 2023 Secure Boot certificate. PowerShell's own signature check gets the answer wrong for boot files, so the script reads the certificate straight from the file.",
+    steps: [
+      { title: 'Open the boot partition', text: 'It mounts the hidden EFI partition where Windows keeps its boot manager.' },
+      { title: 'Read the certificate', text: "It reads the signer from the boot file itself instead of trusting PowerShell's check." },
+      { title: 'Save a report', text: 'Run it on many PCs. Each one writes its own CSV file.' },
+    ],
+    stack: 'PowerShell · Windows UEFI CA 2023',
+    links: [{ label: 'View code', href: `${gh}/efi-bootmgr-cert-check` }],
+    frame: 'wide',
+    shots: [
+      {
+        src: bootCode,
+        alt: "The script's code that reads the boot manager's signing certificate straight from the EFI partition, with a note on why the built-in commands are skipped.",
+      },
+    ],
+  },
+  {
+    id: 'chess',
+    name: 'Chess',
+    slot: 'Ruby',
+    status: 'Terminal game',
+    desc: "Two-player chess in the terminal, written in plain Ruby. It was the final project of The Odin Project's Ruby course.",
+    steps: [
+      { title: 'Type a move', text: 'Enter it like e2, e4. You can only move your own pieces.' },
+      { title: 'Watch the board', text: 'It redraws with Unicode pieces after every move.' },
+      { title: 'Find checkmate', text: 'It copies the board and tries every reply to see if the king can escape.' },
+    ],
+    stack: 'Ruby · Two players · Checkmate detection',
+    links: [{ label: 'View code', href: `${gh}/chess` }],
+    frame: 'wide',
+    shots: [
+      {
+        src: chessBoard,
+        alt: "The chess game in a terminal, in an Italian Game opening: White plays d2 to d4 and the board redraws for Black's move.",
+      },
+    ],
+  },
+];
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+const widthsFor = (frame: SaveFile['frame']) => (frame === 'wide' ? [600, 1100] : [240, 440]);
+const sizesFor = (frame: SaveFile['frame']) =>
+  frame === 'wide' ? '(min-width: 1120px) 560px, 92vw' : frame === 'phone' ? '240px' : '220px';
+---
+
+<section id="projects" class="sv-section" aria-labelledby="projects-title">
+  <h2 id="projects-title" class="sv-h2">Save files</h2>
+  <p class="sv-lede">Five projects. Pick one to load it.</p>
+
+  <div class="sv-files sv-notch" data-save-files>
+    <div class="sv-slots" role="tablist" aria-label="Save files" data-slots hidden>
+      {
+        files.map((f, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`slot-${f.id}`}
+            aria-controls={`file-${f.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="sv-slot sv-press"
+          >
+            <span class="sv-slot-mark sv-px" aria-hidden="true">▶</span>
+            <span class="sv-slot-name">{f.name}</span>
+            <span class="sv-slot-meta sv-px">{f.slot}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      files.map((f) => (
+        <article id={`file-${f.id}`} class="sv-file" data-file>
+          <div class="sv-file-body">
+            <h3 class="sv-file-name">{f.name}</h3>
+            <p class:list={['sv-file-status sv-px', f.tone && `is-${f.tone}`]}>{f.status}</p>
+            <p class="sv-file-desc">{f.desc}</p>
+            <ol class="sv-steps">
+              {f.steps.map((s, i) => (
+                <li>
+                  <span class="sv-step-num sv-px" aria-hidden="true">{i + 1}</span>
+                  <span class="sv-step-text">
+                    <strong>{s.title}.</strong> {s.text}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p class="sv-stack sv-px">{f.stack}</p>
+            <div class="sv-btn-row" style="margin-top: 4px">
+              {f.links.map((l, i) => (
+                <a
+                  href={l.href}
+                  target={isExternal(l.href) ? '_blank' : undefined}
+                  rel={isExternal(l.href) ? 'noopener noreferrer' : undefined}
+                  class:list={['sv-btn sv-px sv-press', i === 0 ? 'sv-btn-ink' : 'sv-btn-line']}
+                  data-blip
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </div>
+          <div class:list={['sv-screen', f.frame !== 'wide' && `is-${f.frame}`]}>
+            {f.shots.map((s) => (
+              <Image src={s.src} alt={s.alt} widths={widthsFor(f.frame)} sizes={sizesFor(f.frame)} loading="lazy" />
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { blip } from '../../lib/sound';
+
+  // With JavaScript the save files become a picker: one slot per project, one project shown.
+  // Without it every save file shows, one under another.
+  const root = document.querySelector<HTMLElement>('[data-save-files]');
+  const list = root?.querySelector<HTMLElement>('[data-slots]');
+  const slots = [...(root?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [])];
+  const files = [...(root?.querySelectorAll<HTMLElement>('[data-file]') ?? [])];
+
+  if (root && list && slots.length === files.length) {
+    root.classList.add('is-picker');
+    list.hidden = false;
+    files.forEach((file, i) => {
+      file.setAttribute('role', 'tabpanel');
+      file.setAttribute('aria-labelledby', slots[i].id);
+      file.hidden = i !== 0;
+    });
+
+    const load = (index: number) => {
+      const current = slots.findIndex((s) => s.getAttribute('aria-selected') === 'true');
+      if (index === current) return;
+      slots.forEach((slot, i) => {
+        const on = i === index;
+        slot.setAttribute('aria-selected', String(on));
+        slot.tabIndex = on ? 0 : -1;
+        files[i].hidden = !on;
+        files[i].classList.toggle('is-loaded', on);
+      });
+      blip();
+    };
+
+    slots.forEach((slot, i) => {
+      slot.addEventListener('click', () => load(i));
+      // Arrow keys move between slots. Enter or Space loads the one with focus.
+      slot.addEventListener('keydown', (event) => {
+        const last = slots.length - 1;
+        const next: Record<string, number> = {
+          ArrowRight: i === last ? 0 : i + 1,
+          ArrowDown: i === last ? 0 : i + 1,
+          ArrowLeft: i === 0 ? last : i - 1,
+          ArrowUp: i === 0 ? last : i - 1,
+          Home: 0,
+          End: last,
+        };
+        if (!(event.key in next)) return;
+        event.preventDefault();
+        slots.forEach((s, j) => (s.tabIndex = j === next[event.key] ? 0 : -1));
+        slots[next[event.key]].focus();
+      });
+    });
+  }
+</script>

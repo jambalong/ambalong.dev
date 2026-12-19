@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import profile from '../../assets/profile.jpg';
+import plan from '../../assets/pangu-shorekeeper-plan.png';
+import { SITE } from '../../config/site';
+---
+
+<header id="top" class="sv-hero sv-notch">
+  <div class="sv-hero-main">
+    <Image
+      src={profile}
+      alt="Portrait of John Alvin, smiling, in dark-framed glasses."
+      width={256}
+      height={341}
+      fit="cover"
+      position="top"
+      class="sv-photo"
+      loading="eager"
+    />
+    <h1 class="sv-name">John Alvin Ambalong</h1>
+    <p class="sv-tagline">Developer. I build apps and game tools, and show how I made them.</p>
+    <div class="sv-btn-row">
+      <a href="#projects" class="sv-btn sv-btn-ink sv-px sv-press" data-blip>View projects</a>
+      <a href={`mailto:${SITE.email}`} class="sv-btn sv-btn-line sv-px sv-press">Email me</a>
+    </div>
+  </div>
+  <div class="sv-continue">
+    <p class="sv-continue-bar sv-px" style="margin: 0">
+      <span>Continue · Pangu Terminal</span><span class="sv-live">Live</span>
+    </p>
+    <a href="https://panguterminal.ambalong.dev" target="_blank" rel="noopener noreferrer" class="sv-continue-shot sv-lift">
+      <Image
+        src={plan}
+        alt="Pangu Terminal setting up a plan for Shorekeeper: level 1 to 90, ascension rank 0 to 6, and sliders for each skill, over the planner page."
+        widths={[640, 1000]}
+        sizes="(min-width: 800px) 540px, 100vw"
+        loading="eager"
+      />
+    </a>
+  </div>
+</header>

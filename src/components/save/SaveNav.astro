@@ -1,0 +1,46 @@
+---
+import { SECTIONS } from '../../config/sections';
+
+interface Props {
+  /** On the home page the links jump within the page. Elsewhere they go to the home page first. */
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const base = home ? '' : '/';
+---
+
+<nav class="sv-nav" aria-label="Main">
+  <a href={home ? '#top' : '/'} class="sv-nav-home sv-px">ambalong.dev</a>
+  <ul class="sv-nav-links">
+    {
+      SECTIONS.map((s) => (
+        <li>
+          <a href={`${base}#${s.id}`} class="sv-nav-link sv-px sv-press">{s.label}</a>
+        </li>
+      ))
+    }
+    <li>
+      <button type="button" class="sv-sound sv-px sv-press" aria-pressed="false" data-sound-toggle hidden>8-bit sound</button>
+    </li>
+  </ul>
+</nav>
+
+<script>
+  import { blip, setSound, soundOn } from '../../lib/sound';
+
+  // The toggle needs JavaScript, so it stays hidden without it.
+  const toggle = document.querySelector<HTMLButtonElement>('[data-sound-toggle]');
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.setAttribute('aria-pressed', String(soundOn()));
+    toggle.addEventListener('click', () => {
+      const on = !soundOn();
+      setSound(on);
+      toggle.setAttribute('aria-pressed', String(on));
+      if (on) blip(true);
+    });
+  }
+
+  // Buttons marked data-blip play the blip when pressed, if the sound is on.
+  document.querySelectorAll('[data-blip]').forEach((el) => el.addEventListener('click', () => blip()));
+</script>

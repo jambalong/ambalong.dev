@@ -1,22 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navigation from '@/components/Navigation.astro';
-import Hero from '@/components/Hero.astro';
-import AboutSection from '@/components/AboutSection.astro';
-import SoftwareSection from '@/components/SoftwareSection.astro';
-import LogsSection from '@/components/LogsSection.astro';
-import Footer from '@/components/Footer.astro';
+import SaveNav from '@/components/save/SaveNav.astro';
+import SaveHero from '@/components/save/SaveHero.astro';
+import SaveAbout from '@/components/save/SaveAbout.astro';
+import SaveFiles from '@/components/save/SaveFiles.astro';
+import SaveLogs from '@/components/save/SaveLogs.astro';
+import SaveFooter from '@/components/save/SaveFooter.astro';
+import '@/styles/save.css';
 ---
 
-<Layout>
-  <Navigation />
-
-  <main id="main-content">
-    <Hero />
-    <AboutSection />
-    <SoftwareSection />
-    <LogsSection />
-  </main>
-
-  <Footer />
+<Layout look="save">
+  <div class="sv-wrap">
+    <SaveNav home />
+    <main id="main-content">
+      <SaveHero />
+      <SaveAbout />
+      <SaveFiles />
+      <SaveLogs />
+    </main>
+    <SaveFooter />
+  </div>
 </Layout>
