@@ -500,14 +500,9 @@ body.save .sv-slot[aria-selected="true"]:focus-visible {
   width: calc(50% - 6px);
   max-width: 220px;
 }
-/* A phone body around the screenshot. Its corners are transparent, so the body shows behind them.
-   The radius is the screen's own corner plus the padding. */
+/* The phone body is part of the image. */
 .sv-screen.is-phone img {
-  max-width: 260px;
-  padding: 9px;
-  background: #1c1c1c;
-  border: 1px solid #555;
-  border-radius: 31px;
+  max-width: 258px;
 }
 
 /* ─── Logs ─── */
