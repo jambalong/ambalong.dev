@@ -46,6 +46,21 @@ test.describe('save file picker', () => {
   });
 });
 
+test('on a phone Pangu Terminal fills a row and the other four slots sit two to a row', async ({ page }) => {
+  await blockExternal(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const grid = (await page.locator('[data-slots]').boundingBox())!;
+  const slots = await Promise.all((await page.getByRole('tab').all()).map(async (t) => (await t.boundingBox())!));
+  const [first, ...rest] = slots;
+  expect(Math.abs(first.width - grid.width)).toBeLessThan(1);
+  for (const slot of rest) expect(Math.abs(slot.width - grid.width / 2)).toBeLessThan(3);
+  expect(rest[0].y).toBeGreaterThan(first.y);
+  expect(rest[1].y).toBe(rest[0].y);
+  expect(rest[3].y).toBe(rest[2].y);
+  expect(rest[2].y).toBeGreaterThan(rest[0].y);
+});
+
 test('keyboard focus is drawn inside the boxes that clip it', async ({ page }) => {
   await blockExternal(page);
   await page.goto('/');

@@ -421,6 +421,11 @@ body.save .sv-slot[aria-selected="true"]:focus-visible {
 .sv-slots[hidden] {
   display: none;
 }
+/* On a phone the first slot takes its own row, and the others sit two to a row. */
+@media (max-width: 560px) {
+  .sv-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sv-slots > .sv-slot:first-child { grid-column: 1 / -1; }
+}
 .sv-file {
   padding: clamp(18px, 3.5vw, 32px);
   display: flex;
