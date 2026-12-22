@@ -2,7 +2,7 @@ export const SITE = {
   name: 'John Alvin Ambalong',
   url: 'https://ambalong.dev',
   description:
-    'I build software and keep notes on it.',
+    'shipping apps between dailies',
   email: 'johnalvin@ambalong.dev',
   github: 'https://github.com/jambalong',
   linkedin: 'https://www.linkedin.com/in/jambalong/',
